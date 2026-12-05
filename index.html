@@ -1,0 +1,2071 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentación de Cozmito V1.4: hardware, alimentación, GPIO, audio, modelo 3D y montaje.">
+  <meta name="theme-color" content="#0c1420">
+  <title>Cozmito V1.4 · Documentación</title>
+  <link rel="stylesheet" href="estilos.css?v=1.4">
+  <script src="documentacion.js?v=1.4" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand"><span class="brand-icon" aria-hidden="true"></span><span>COZMITO</span></a>
+      <span class="top-label">Documentación</span>
+      <button class="search-open" type="button" hidden aria-haspopup="dialog"><span class="magnifier" aria-hidden="true"></span><span>Buscar<span class="search-extra"> en la documentación</span></span><kbd>Ctrl K</kbd></button>
+      <a class="header-version" href="#9-historial-de-revisiones" aria-label="V1.4, historial de revisiones">V1.4</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="desktop-index" aria-label="Índice de documentación">
+        <p class="index-label">Contenido</p>
+        <ol class="index">
+<li class="nav-section"><a href="#1-descripción-general" aria-current="location"><span aria-hidden="true">01</span>Descripción general</a><ul><li class="nav-subsection"><a href="#funciones-previstas">Funciones previstas</a></li></ul></li>
+<li class="nav-section"><a href="#2-hardware"><span aria-hidden="true">02</span>Hardware</a><ul><li class="nav-subsection"><a href="#21-componentes-principales">Componentes principales</a></li><li class="nav-subsection"><a href="#22-motores-y-drivers">Motores y drivers</a></li><li class="nav-subsection"><a href="#23-pantalla-tft">Pantalla TFT</a></li></ul></li>
+<li class="nav-section"><a href="#3-alimentación-eléctrica"><span aria-hidden="true">03</span>Alimentación eléctrica</a><ul><li class="nav-subsection"><a href="#31-batería-principal">Batería principal</a></li><li class="nav-subsection"><a href="#32-distribución-prevista">Distribución prevista</a></li><li class="nav-subsection"><a href="#33-consideraciones-de-seguridad">Consideraciones de seguridad</a></li><li class="nav-subsection"><a href="#34-protección-mediante-fusibles">Protección mediante fusibles</a></li><li class="nav-subsection"><a href="#35-condensadores-de-filtrado-y-desacoplo">Condensadores de filtrado y desacoplo</a></li><li class="nav-subsection"><a href="#36-comprobación-inicial-de-alimentación">Comprobación inicial de alimentación</a></li></ul></li>
+<li class="nav-section"><a href="#4-conexiones-y-asignación-de-gpio"><span aria-hidden="true">04</span>Conexiones y asignación de GPIO</a><ul><li class="nav-subsection"><a href="#mapa-interactivo">Mapa interactivo</a></li><li class="nav-subsection"><a href="#41-motores-y-tb6612fng">Motores y TB6612FNG</a><ul><li><a href="#distribución-de-los-motores">Distribución física de los motores</a></li><li><a href="#conexiones-de-control-esp32-s3-a-los-drivers">Cableado de señales: HW-678 a los dos drivers</a></li><li><a href="#alimentación-de-los-dos-tb6612fng">Alimentación y tierras</a></li><li><a href="#414-cómo-controla-el-tb6612fng-cada-motor">Cómo controla el TB6612FNG cada motor</a></li><li><a href="#415-compatibilidad-eléctrica-y-límites-de-corriente">Compatibilidad eléctrica y límites de corriente</a></li><li><a href="#sentido-de-giro-y-puesta-en-marcha">Prueba inicial y puesta en marcha</a></li></ul></li><li class="nav-subsection"><a href="#42-pantalla-tft-st7789v2">Pantalla TFT ST7789V2</a></li><li class="nav-subsection"><a href="#43-audio-max98357a">Audio MAX98357A</a><ul><li><a href="#conexiones-entre-la-hw-678-y-el-max98357a">Conexiones entre la HW-678 y el MAX98357A</a></li><li><a href="#formato-y-funcionamiento-del-audio">Formato y funcionamiento del audio</a></li><li><a href="#biblioteca-de-sonidos-incluida">Biblioteca de sonidos incluida</a></li><li><a href="#control-desde-el-monitor-serie">Control desde el Monitor Serie</a></li><li><a href="#recomendaciones-de-volumen-y-pruebas">Recomendaciones de volumen y pruebas</a></li></ul></li><li class="nav-subsection"><a href="#44-sensor-táctil-ttp223">Sensor táctil TTP223</a></li><li class="nav-subsection"><a href="#45-gpio-reservados-y-precauciones">GPIO reservados y precauciones</a></li></ul></li>
+<li class="nav-section"><a href="#5-comportamiento-del-robot"><span aria-hidden="true">05</span>Comportamiento del robot</a><ul><li class="nav-subsection"><a href="#51-expresiones">Expresiones</a><ul><li><a href="#511-asociación-de-sonidos-y-expresiones">Asociación de sonidos y expresiones</a></li><li><a href="#512-control-táctil-con-ttp223">Control táctil con TTP223</a></li></ul></li><li class="nav-subsection"><a href="#52-audio">Sistema de audio</a><ul><li><a href="#521-conexión-del-max98357a">Conexión del MAX98357A</a></li><li><a href="#522-formato-y-generación-de-audio">Formato y generación de audio</a></li><li><a href="#523-biblioteca-de-sonidos">Biblioteca de sonidos</a></li><li><a href="#524-técnicas-de-síntesis-utilizadas">Técnicas de síntesis utilizadas</a></li><li><a href="#525-control-desde-el-monitor-serie">Control desde el Monitor Serie</a></li><li><a href="#526-ajuste-del-carácter-sonoro">Ajuste del carácter sonoro</a></li><li><a href="#527-integración-futura-con-el-comportamiento-del-robot">Integración con el comportamiento del robot</a></li></ul></li><li class="nav-subsection"><a href="#53-control-inalámbrico">Control inalámbrico y firmware de motores</a><ul><li><a href="#531-requisitos-y-configuración">Requisitos y configuración</a></li><li><a href="#532-inicio-y-acceso-a-la-interfaz">Inicio y acceso a la interfaz</a></li><li><a href="#533-modos-de-control-de-la-página-web">Modos de control de la página web</a></li><li><a href="#534-asignación-de-motores-y-lógica-de-conducción">Asignación de motores y lógica de conducción</a></li><li><a href="#535-rutas-http-utilizadas-por-la-interfaz">Rutas HTTP utilizadas por la interfaz</a></li><li><a href="#536-parámetros-pwm-y-compatibilidad-del-core-arduino-esp32">Parámetros PWM y compatibilidad del core Arduino-ESP32</a></li><li><a href="#537-watchdog-y-comportamiento-ante-fallos">Watchdog y comportamiento ante fallos</a></li><li><a href="#538-seguridad-de-red-y-limitaciones-de-la-prueba">Seguridad de red y limitaciones de la prueba</a></li></ul></li></ul></li>
+<li class="nav-section"><a href="#6-modelo-3d-fusion"><span aria-hidden="true">06</span>Modelo 3D (Fusion)</a><ul><li class="nav-subsection"><a href="#verificaciones-mecánicas-pendientes">Verificaciones mecánicas pendientes</a></li></ul></li>
+<li class="nav-section"><a href="#7-orden-recomendado-de-montaje"><span aria-hidden="true">07</span>Orden recomendado de montaje</a></li>
+<li class="nav-section"><a href="#8-estado-del-proyecto"><span aria-hidden="true">08</span>Estado del proyecto</a><ul><li class="nav-subsection"><a href="#componentes-definidos">Componentes definidos</a></li><li class="nav-subsection"><a href="#tareas-pendientes">Tareas pendientes</a></li></ul></li>
+<li class="nav-section"><a href="#9-historial-de-revisiones"><span aria-hidden="true">09</span>Historial de revisiones</a></li>
+        </ol>
+        <a class="top-link" href="#inicio">Volver al inicio</a>
+      </nav>
+      <details class="mobile-index">
+        <summary>Índice de documentación</summary>
+        <nav aria-label="Índice de documentación"><ol class="index">
+<li class="nav-section"><a href="#1-descripción-general" aria-current="location"><span aria-hidden="true">01</span>Descripción general</a><ul><li class="nav-subsection"><a href="#funciones-previstas">Funciones previstas</a></li></ul></li>
+<li class="nav-section"><a href="#2-hardware"><span aria-hidden="true">02</span>Hardware</a><ul><li class="nav-subsection"><a href="#21-componentes-principales">Componentes principales</a></li><li class="nav-subsection"><a href="#22-motores-y-drivers">Motores y drivers</a></li><li class="nav-subsection"><a href="#23-pantalla-tft">Pantalla TFT</a></li></ul></li>
+<li class="nav-section"><a href="#3-alimentación-eléctrica"><span aria-hidden="true">03</span>Alimentación eléctrica</a><ul><li class="nav-subsection"><a href="#31-batería-principal">Batería principal</a></li><li class="nav-subsection"><a href="#32-distribución-prevista">Distribución prevista</a></li><li class="nav-subsection"><a href="#33-consideraciones-de-seguridad">Consideraciones de seguridad</a></li><li class="nav-subsection"><a href="#34-protección-mediante-fusibles">Protección mediante fusibles</a></li><li class="nav-subsection"><a href="#35-condensadores-de-filtrado-y-desacoplo">Condensadores de filtrado y desacoplo</a></li><li class="nav-subsection"><a href="#36-comprobación-inicial-de-alimentación">Comprobación inicial de alimentación</a></li></ul></li>
+<li class="nav-section"><a href="#4-conexiones-y-asignación-de-gpio"><span aria-hidden="true">04</span>Conexiones y asignación de GPIO</a><ul><li class="nav-subsection"><a href="#mapa-interactivo">Mapa interactivo</a></li><li class="nav-subsection"><a href="#41-motores-y-tb6612fng">Motores y TB6612FNG</a><ul><li><a href="#distribución-de-los-motores">Distribución física de los motores</a></li><li><a href="#conexiones-de-control-esp32-s3-a-los-drivers">Cableado de señales: HW-678 a los dos drivers</a></li><li><a href="#alimentación-de-los-dos-tb6612fng">Alimentación y tierras</a></li><li><a href="#414-cómo-controla-el-tb6612fng-cada-motor">Cómo controla el TB6612FNG cada motor</a></li><li><a href="#415-compatibilidad-eléctrica-y-límites-de-corriente">Compatibilidad eléctrica y límites de corriente</a></li><li><a href="#sentido-de-giro-y-puesta-en-marcha">Prueba inicial y puesta en marcha</a></li></ul></li><li class="nav-subsection"><a href="#42-pantalla-tft-st7789v2">Pantalla TFT ST7789V2</a></li><li class="nav-subsection"><a href="#43-audio-max98357a">Audio MAX98357A</a><ul><li><a href="#conexiones-entre-la-hw-678-y-el-max98357a">Conexiones entre la HW-678 y el MAX98357A</a></li><li><a href="#formato-y-funcionamiento-del-audio">Formato y funcionamiento del audio</a></li><li><a href="#biblioteca-de-sonidos-incluida">Biblioteca de sonidos incluida</a></li><li><a href="#control-desde-el-monitor-serie">Control desde el Monitor Serie</a></li><li><a href="#recomendaciones-de-volumen-y-pruebas">Recomendaciones de volumen y pruebas</a></li></ul></li><li class="nav-subsection"><a href="#44-sensor-táctil-ttp223">Sensor táctil TTP223</a></li><li class="nav-subsection"><a href="#45-gpio-reservados-y-precauciones">GPIO reservados y precauciones</a></li></ul></li>
+<li class="nav-section"><a href="#5-comportamiento-del-robot"><span aria-hidden="true">05</span>Comportamiento del robot</a><ul><li class="nav-subsection"><a href="#51-expresiones">Expresiones</a><ul><li><a href="#511-asociación-de-sonidos-y-expresiones">Asociación de sonidos y expresiones</a></li><li><a href="#512-control-táctil-con-ttp223">Control táctil con TTP223</a></li></ul></li><li class="nav-subsection"><a href="#52-audio">Sistema de audio</a><ul><li><a href="#521-conexión-del-max98357a">Conexión del MAX98357A</a></li><li><a href="#522-formato-y-generación-de-audio">Formato y generación de audio</a></li><li><a href="#523-biblioteca-de-sonidos">Biblioteca de sonidos</a></li><li><a href="#524-técnicas-de-síntesis-utilizadas">Técnicas de síntesis utilizadas</a></li><li><a href="#525-control-desde-el-monitor-serie">Control desde el Monitor Serie</a></li><li><a href="#526-ajuste-del-carácter-sonoro">Ajuste del carácter sonoro</a></li><li><a href="#527-integración-futura-con-el-comportamiento-del-robot">Integración con el comportamiento del robot</a></li></ul></li><li class="nav-subsection"><a href="#53-control-inalámbrico">Control inalámbrico y firmware de motores</a><ul><li><a href="#531-requisitos-y-configuración">Requisitos y configuración</a></li><li><a href="#532-inicio-y-acceso-a-la-interfaz">Inicio y acceso a la interfaz</a></li><li><a href="#533-modos-de-control-de-la-página-web">Modos de control de la página web</a></li><li><a href="#534-asignación-de-motores-y-lógica-de-conducción">Asignación de motores y lógica de conducción</a></li><li><a href="#535-rutas-http-utilizadas-por-la-interfaz">Rutas HTTP utilizadas por la interfaz</a></li><li><a href="#536-parámetros-pwm-y-compatibilidad-del-core-arduino-esp32">Parámetros PWM y compatibilidad del core Arduino-ESP32</a></li><li><a href="#537-watchdog-y-comportamiento-ante-fallos">Watchdog y comportamiento ante fallos</a></li><li><a href="#538-seguridad-de-red-y-limitaciones-de-la-prueba">Seguridad de red y limitaciones de la prueba</a></li></ul></li></ul></li>
+<li class="nav-section"><a href="#6-modelo-3d-fusion"><span aria-hidden="true">06</span>Modelo 3D (Fusion)</a><ul><li class="nav-subsection"><a href="#verificaciones-mecánicas-pendientes">Verificaciones mecánicas pendientes</a></li></ul></li>
+<li class="nav-section"><a href="#7-orden-recomendado-de-montaje"><span aria-hidden="true">07</span>Orden recomendado de montaje</a></li>
+<li class="nav-section"><a href="#8-estado-del-proyecto"><span aria-hidden="true">08</span>Estado del proyecto</a><ul><li class="nav-subsection"><a href="#componentes-definidos">Componentes definidos</a></li><li class="nav-subsection"><a href="#tareas-pendientes">Tareas pendientes</a></li></ul></li>
+<li class="nav-section"><a href="#9-historial-de-revisiones"><span aria-hidden="true">09</span>Historial de revisiones</a></li>
+        </ol></nav>
+      </details>
+    </aside>
+
+    <main id="contenido" tabindex="-1">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-copy">
+          <p class="status"><span aria-hidden="true"></span>En desarrollo</p>
+          <h1 id="titulo">Cozmito<span>.</span></h1>
+          <p class="intro">Pequeño robot móvil interactivo con cuatro ruedas, expresiones animadas, sonidos electrónicos y control por Wi-Fi.</p>
+          <dl class="hero-meta">
+            <div><dt>Versión</dt><dd>V1.4</dd></div>
+            <div><dt>Controlador</dt><dd>HW-678 ESP32-S3-N16R8 V0.0</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <div class="robot-shadow"></div>
+          <div class="robot">
+            <div class="wheel wheel-left"></div><div class="wheel wheel-right"></div>
+            <div class="robot-base"><i></i><i></i><i></i></div>
+            <div class="neck"></div>
+            <div class="robot-head">
+              <div class="antenna"></div>
+              <div class="visor"><div class="robot-eyes"><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="quick-nav" aria-label="Accesos directos">
+        <a class="quick-card" href="#2-hardware"><span class="quick-icon icon-hardware" aria-hidden="true"></span><span><strong>Hardware</strong><small>Componentes y módulos</small></span></a>
+        <a class="quick-card" href="#3-alimentación-eléctrica"><span class="quick-icon icon-power" aria-hidden="true"></span><span><strong>Alimentación</strong><small>Batería, BMS y fusibles</small></span></a>
+        <a class="quick-card" href="#4-conexiones-y-asignación-de-gpio"><span class="quick-icon icon-gpio" aria-hidden="true"></span><span><strong>Mapa de GPIO</strong><small>Pines y conexiones</small></span></a>
+        <a class="quick-card" href="#7-orden-recomendado-de-montaje"><span class="quick-icon icon-checklist" aria-hidden="true"></span><span><strong>Montaje</strong><small>Lista de comprobación</small></span></a>
+      </nav>
+
+      <article class="documentation" aria-label="Documentación técnica de Cozmito">
+<section class="chapter" aria-labelledby="1-descripción-general">
+<h2 id="1-descripción-general"><span>01</span>Descripción general</h2>
+<p>COZMITO es un pequeño robot móvil interactivo inspirado en robots como Cozmo y Microduck. El objetivo es construir un robot capaz de desplazarse, controlar cuatro motores, mostrar expresiones animadas en una pantalla TFT y reproducir sonidos electrónicos sincronizados con sus expresiones y movimientos.</p>
+<p>El controlador principal será una <strong>HW-678 ESP32-S3-N16R8</strong>. El robot contará con una interfaz web por Wi-Fi para controlarlo y consultar su estado.</p>
+<h3 id="funciones-previstas">Funciones previstas</h3>
+<div class="table-wrap" role="region" aria-label="Tabla de función" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Función</th>
+<th scope="col">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Movimiento</td>
+<td>Avance, retroceso y giros; control individual de cuatro motores y velocidad PWM</td>
+</tr>
+<tr>
+<td>Expresiones</td>
+<td>Animaciones de felicidad, tristeza, sorpresa, enfado, sueño, curiosidad, movimiento y reposo</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Efectos electrónicos mediante I2S, sincronizados con las expresiones</td>
+</tr>
+<tr>
+<td>Wi-Fi e interfaz web</td>
+<td>Control de motores, expresiones, sonidos y estado del robot</td>
+</tr>
+<tr>
+<td>Coreografías</td>
+<td>Grabación y reproducción de secuencias de movimientos</td>
+</tr>
+<tr>
+<td>Interacción táctil</td>
+<td>Detección de toque mediante TTP223 para activar reacciones</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Estas funciones son objetivos del proyecto; no significa que todas estén implementadas.</p>
+</blockquote>
+</section>
+<section class="chapter" aria-labelledby="2-hardware">
+<h2 id="2-hardware"><span>02</span>Hardware</h2>
+<h3 id="21-componentes-principales">2.1 Componentes principales</h3>
+<div class="table-wrap" role="region" aria-label="Tabla de componente" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Modelo / especificación</th>
+<th scope="col" style="text-align: right;">Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontrolador</td>
+<td>HW-678 ESP32-S3-N16R8 V0.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td>TFT 1,69", ST7789V2, SPI, 240 × 280, módulo de 8 pines</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Motores</td>
+<td>GA12-N20, 12 V, 500 RPM según vendedor, 2 cables, sin encoders</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Ruedas</td>
+<td>43 mm de diámetro × 18 mm de ancho</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Drivers</td>
+<td>TB6612FNG</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Amplificador</td>
+<td>MAX98357A I2S</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Parlante</td>
+<td>4 Ω / 3 W (pendiente confirmar que corresponda al modelo 3D)</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Batería</td>
+<td>Pack Li-ion 2S1P, 7,4 V nominales, 3000 mAh</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Protección</td>
+<td>BMS 2S, módulo adquirido marcado 20 A; capacidad real pendiente de verificar</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Regulador</td>
+<td>LM2596 ajustable, salida prevista de 5 V</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sensor táctil</td>
+<td>TTP223 capacitivo, módulo de 14,6 × 10,7 mm</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-motores-y-drivers">2.2 Motores y drivers</h3>
+<p>Los cuatro motores GA12-N20 tienen dos cables y no incorporan encoders. La velocidad se regulará mediante PWM, pero el robot no podrá conocer las RPM reales ni medir distancias recorridas con precisión sin sensores adicionales.</p>
+<p>Cada TB6612FNG controla dos motores DC independientes, uno por canal:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de driver" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Driver</th>
+<th scope="col">Canal A</th>
+<th scope="col">Canal B</th>
+<th scope="col">Ubicación prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TB6612FNG 1</td>
+<td>Motor 1</td>
+<td>Motor 2</td>
+<td>Dos motores delanteros</td>
+</tr>
+<tr>
+<td>TB6612FNG 2</td>
+<td>Motor 3</td>
+<td>Motor 4</td>
+<td>Dos motores traseros</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Compatibilidad eléctrica pendiente de validar:</strong> la hoja de datos de Toshiba especifica 1,0 A por canal como máximo de funcionamiento para VM ≥ 4,5 V; 1,2 A promedio por canal es un límite absoluto, no una corriente de diseño recomendada. Los valores de pico (2 A en pulsos limitados y 3,2 A en un pulso único de 10 ms) no son corrientes continuas. La capacidad real también depende de la placa del módulo, la disipación y la temperatura.</p>
+<p>Por eso, todavía no está confirmado que los TB6612FNG sean adecuados para los GA12-N20. Antes de conectar los cuatro motores hay que obtener o medir la corriente de bloqueo de cada motor y comprobar que la corriente de trabajo y los transitorios estén dentro de los límites del driver. No mantener un motor bloqueado para medirlo: cualquier medición de bloqueo debe ser muy breve, con fuente limitada en corriente y protección. Si un motor excede el límite por canal, se debe elegir otro driver o motor; un fusible mayor no resuelve esa incompatibilidad.</p>
+<p>Referencia: <a href="https://toshiba.semicon-storage.com/info/TB6612FNG_datasheet_en_20141001.pdf?did=10660&amp;prodName=TB6612FNG">hoja de datos oficial TB6612FNG — Toshiba</a>.</p>
+<h3 id="23-pantalla-tft">2.3 Pantalla TFT</h3>
+<div class="table-wrap" role="region" aria-label="Tabla de característica" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Característica</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>TFT 1,69" con controlador ST7789V2 (reemplaza al ST7735S considerado inicialmente)</td>
+</tr>
+<tr>
+<td>Resolución</td>
+<td>240 × 280 píxeles</td>
+</tr>
+<tr>
+<td>Interfaz</td>
+<td>SPI, solo escritura; no se usa MISO</td>
+</tr>
+<tr>
+<td>Alimentación lógica</td>
+<td>3,3 V</td>
+</tr>
+<tr>
+<td>Pines del módulo</td>
+<td>8; secuencia esperada: GND, VCC, SCL, SDA, RES, DC, CS y BLK</td>
+</tr>
+<tr>
+<td>Dimensiones del modelo 3D</td>
+<td>PCB 47,7 × 31 mm; área activa 37,9 × 30 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Verificar la secuencia de pines contra la serigrafía del módulo real. En esta conexión, SCL corresponde al reloj SPI (SCK) y SDA a MOSI.</p>
+</section>
+<section class="chapter" aria-labelledby="3-alimentación-eléctrica">
+<h2 id="3-alimentación-eléctrica"><span>03</span>Alimentación eléctrica</h2>
+<h3 id="31-batería-principal">3.1 Batería principal</h3>
+<p>La configuración prevista es un pack de dos celdas Li-ion 18650 de 3000 mAh conectadas en serie (2S1P).</p>
+<div class="table-wrap" role="region" aria-label="Tabla de característica" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Característica</th>
+<th scope="col" style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuración</td>
+<td style="text-align: right;">2S1P</td>
+</tr>
+<tr>
+<td>Tensión nominal</td>
+<td style="text-align: right;">7,4 V</td>
+</tr>
+<tr>
+<td>Tensión máxima cargada</td>
+<td style="text-align: right;">8,4 V</td>
+</tr>
+<tr>
+<td>Capacidad del pack</td>
+<td style="text-align: right;">3000 mAh (en serie no se suman las capacidades)</td>
+</tr>
+<tr>
+<td>Dimensiones del modelo 3D</td>
+<td style="text-align: right;">37,5 × 72 × 18,8 mm</td>
+</tr>
+<tr>
+<td>Protección</td>
+<td style="text-align: right;">BMS 2S (modelo y capacidad real por confirmar)</td>
+</tr>
+<tr>
+<td>Cargador</td>
+<td style="text-align: right;">CC/CV de 8,4 V, compatible con las celdas</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tensión del pack cambia con el estado de carga y cae bajo carga; 7,4 V no es una tensión fija. Los motores están especificados por el vendedor para 12 V, por lo que con un pack 2S funcionarán por debajo de su tensión nominal y podrían entregar menos velocidad y potencia.</p>
+<h3 id="32-distribución-prevista">3.2 Distribución prevista</h3>
+<p><strong>Rama de motores</strong></p>
+<ul>
+<li>Salida protegida del BMS → fusible de rama F2 → VM de ambos TB6612FNG.</li>
+<li>VCC lógico de ambos drivers → 3,3 V de la placa, con GND común.</li>
+<li>Los dos drivers comparten STBY desde GPIO 1.</li>
+</ul>
+<p><strong>Rama electrónica</strong></p>
+<ul>
+<li>Salida protegida del BMS → fusible F3 → entrada del LM2596.</li>
+<li>LM2596 ajustado y comprobado a 5,00 V → entrada de 5 V de la HW-678, solo después de confirmar el pin correcto en el esquema de la placa.</li>
+<li>Salida de 5 V → VIN del MAX98357A.</li>
+<li>Pantalla TFT → 3,3 V para VCC y BLK, si el módulo real admite esa conexión.</li>
+</ul>
+<p><strong>Nunca aplicar 5 V al pin 3V3 de la ESP32.</strong> Confirmar cuál es la entrada de 5 V admitida por la HW-678 antes de conectar la salida del regulador. Todas las tierras deben compartir referencia, pero la corriente de los motores no debe circular por pistas ni cables finos de la ESP32. Conviene distribuir los retornos de potencia y lógica de forma que la corriente de motor no atraviese la placa controladora.</p>
+<h3 id="33-consideraciones-de-seguridad">3.3 Consideraciones de seguridad</h3>
+<ul>
+<li>El BMS debe ser compatible con las celdas y con la corriente prevista. La marca “20 A” impresa en el módulo no demuestra que las celdas, pistas, conectores o cables soporten 20 A de forma continua.</li>
+<li>Confirmar la química, capacidad y corriente de descarga admisible de las celdas. No asumir que dos celdas de 3000 mAh pueden entregar cualquier corriente.</li>
+<li>No usar un TP4056 convencional para cargar un pack 2S. Se requiere un cargador CC/CV de 8,4 V adecuado para la química y capacidad de las celdas, y confirmar que el BMS tenga el esquema y balanceo requeridos.</li>
+<li>La conexión de carga depende del BMS real. En algunos módulos de puerto común se carga por P+/P−, pero hay que confirmarlo en el esquema del modelo adquirido.</li>
+<li>No conectar ni cargar el pack hasta confirmar el pinout del BMS, polaridad, orden de conexión y cargador.</li>
+<li>El LM2596 debe ajustarse a 5,00 V y probarse con carga antes de conectar la placa o el amplificador. Verificar que el módulo concreto pueda entregar la corriente necesaria sin sobrecalentarse; no asumir que la cifra comercial máxima es una corriente continua garantizada.</li>
+</ul>
+<h3 id="34-protección-mediante-fusibles">3.4 Protección mediante fusibles</h3>
+<p>Los fusibles se instalan en el <strong>conductor positivo</strong>. El BMS y los fusibles cumplen funciones distintas; uno no sustituye al otro.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de elemento" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Elemento</th>
+<th scope="col">Posición</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 principal</td>
+<td>En serie con P+, lo más cerca posible de la salida del pack/BMS</td>
+<td>Protección general del cableado de salida</td>
+</tr>
+<tr>
+<td>Interruptor general</td>
+<td>Después de F1</td>
+<td>Encendido y apagado</td>
+</tr>
+<tr>
+<td>F2 motores</td>
+<td>Después del interruptor y antes de distribuir el positivo a VM de ambos drivers</td>
+<td>Protección de la rama de motores</td>
+</tr>
+<tr>
+<td>F3 electrónica</td>
+<td>Después del interruptor y antes de IN+ del LM2596</td>
+<td>Protección de la rama electrónica</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-text">Pack 2S → BMS
+             P+ → F1 → interruptor → distribución positiva
+                                    ├→ F2 → VM de ambos TB6612FNG
+                                    └→ F3 → IN+ LM2596 → OUT+ 5 V → HW-678 y MAX98357A
+             P− → distribución GND común → drivers, LM2596, ESP32 y audio
+</code></pre>
+<p>Reglas de instalación:</p>
+<ul>
+<li>F1, F2 y F3 van en serie con el positivo; no se conectan en paralelo.</li>
+<li>No colocar el fusible en el negativo como sustituto de la protección del positivo.</li>
+<li>Usar portafusibles compatibles, firmemente sujetos y aislados contra vibraciones y contactos accidentales.</li>
+<li>Preferir fusibles y portafusibles con tensión nominal de 32 V DC o superior y capacidad de interrupción adecuada para una batería Li-ion.</li>
+<li>Los cables, conectores, interruptor y portafusibles deben soportar la corriente prevista.</li>
+<li>F3 está en la entrada del LM2596 (lado batería); su dimensionamiento debe considerar la corriente de entrada del convertidor, no solo la corriente de salida de 5 V.</li>
+</ul>
+<blockquote>
+<p><strong>Los amperajes de F1, F2 y F3 siguen pendientes.</strong> No seleccionarlos por la marca de 20 A del BMS ni por la suma de consumos nominales. Para calcularlos se necesitan la corriente de arranque/bloqueo de los motores, la corriente admisible de las celdas, los límites reales de los drivers, la corriente de entrada del convertidor y la sección de los cables. El fusible debe proteger el cableado y no superar la capacidad segura del componente más débil de la rama. Se pueden comprar portafusibles y un surtido, pero no instalar valores definitivos hasta completar las mediciones.</p>
+</blockquote>
+<h3 id="35-condensadores-de-filtrado-y-desacoplo">3.5 Condensadores de filtrado y desacoplo</h3>
+<p>Los siguientes valores son una propuesta de montaje. Comprobar primero qué condensadores ya incorporan los módulos adquiridos.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de ubicación" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ubicación</th>
+<th scope="col">Condensador previsto</th>
+<th scope="col" style="text-align: right;">Cantidad</th>
+<th scope="col">Conexión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada motor DC</td>
+<td>Cerámico 100 nF (0,1 µF)</td>
+<td style="text-align: right;">1 por motor</td>
+<td>Directamente entre los dos terminales del motor</td>
+</tr>
+<tr>
+<td>Cada TB6612FNG</td>
+<td>Cerámico 100 nF</td>
+<td style="text-align: right;">1 por módulo, si no existe uno equivalente en la placa</td>
+<td>Entre VCC y GND, cerca de los pines</td>
+</tr>
+<tr>
+<td>VM de cada TB6612FNG</td>
+<td>Electrolítico 220–470 µF, preferible 25 V</td>
+<td style="text-align: right;">1 por módulo</td>
+<td>Entre VM (+) y GND (−), cerca del driver</td>
+</tr>
+<tr>
+<td>MAX98357A</td>
+<td>Cerámico 100 nF + electrolítico 10 µF, si no hay filtrado equivalente</td>
+<td style="text-align: right;">1 conjunto</td>
+<td>Entre VIN y GND, cerca del módulo</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>El cerámico de cada motor se conecta entre sus dos terminales, con patas cortas. Ninguno de esos terminales se conecta a GND.</li>
+<li>Los electrolíticos tienen polaridad: positivo a la alimentación indicada y negativo a GND. Respetar la franja negativa.</li>
+<li>Para VM, usar una tensión nominal superior a 8,4 V; se recomienda 25 V.</li>
+<li>Colocar los condensadores cerca del módulo correspondiente y con conexiones cortas.</li>
+<li>Los condensadores reducen ruido y transitorios, pero no sustituyen fusibles, BMS ni el dimensionamiento correcto de la alimentación. Tampoco aumentan la capacidad de corriente del TB6612FNG.</li>
+</ul>
+<h3 id="36-comprobación-inicial-de-alimentación">3.6 Comprobación inicial de alimentación</h3>
+<ol>
+<li>Desconectar el pack antes de cortar o soldar cables.</li>
+<li>Identificar el pinout real del BMS y confirmar B−, BM/B1, B+, P+ y P− con su documentación. No asumir el orden por la apariencia del módulo.</li>
+<li>Conectar las celdas al BMS solo después de confirmar polaridad, secuencia y compatibilidad.</li>
+<li>Instalar F1 en P+, seguido del interruptor; crear después las ramas F2 y F3.</li>
+<li>Conectar F2 a VM de ambos drivers y distribuir P− como GND de potencia común. Evitar que la corriente de motores pase por la ESP32.</li>
+<li>Conectar F3 a IN+ del LM2596 y P− a IN−. Medir OUT+ respecto de OUT− y ajustar a 5,00 V antes de conectar la electrónica.</li>
+<li>Instalar los condensadores respetando ubicación, tensión nominal y polaridad.</li>
+<li>Comprobar continuidad, ausencia de cortocircuitos entre positivo y GND, polaridad y aislamiento. Instalar los fusibles definitivos solo después de calcular sus valores.</li>
+<li>Probar por etapas, con las ruedas levantadas y supervisando tensión, corriente y temperatura. Probar primero cada motor por separado y luego en parejas; detenerse si driver, motor, cables o batería se calientan anormalmente.</li>
+</ol>
+</section>
+<section class="chapter" aria-labelledby="4-conexiones-y-asignación-de-gpio">
+<h2 id="4-conexiones-y-asignación-de-gpio"><span>04</span>Conexiones y asignación de GPIO</h2>
+<div class="pin-map" hidden>
+  <h3 id="mapa-interactivo">Mapa interactivo de conexiones</h3>
+  <p>Selecciona un componente para ver sus pines y la sección del manual.</p>
+  <div class="pin-map-layout">
+    <div class="robot-map" role="group" aria-label="Componentes de Cozmito">
+      <span class="map-orientation">Frente</span>
+      <div class="map-pair">
+        <button type="button" data-motor="M1" data-topic="conexiones-de-control-esp32-s3-a-los-drivers" aria-label="M1, delantero izquierdo" aria-pressed="true" aria-controls="detalle-conexion"><strong>M1</strong><small>Izquierdo</small></button>
+        <button type="button" data-motor="M2" data-topic="conexiones-de-control-esp32-s3-a-los-drivers" aria-label="M2, delantero derecho" aria-pressed="false" aria-controls="detalle-conexion"><strong>M2</strong><small>Derecho</small></button>
+      </div>
+      <div class="map-chassis">
+        <button type="button" data-topic="42-pantalla-tft-st7789v2" aria-label="Pantalla TFT" aria-pressed="false" aria-controls="detalle-conexion">Pantalla TFT</button>
+        <div class="map-pair">
+          <button type="button" data-topic="conexiones-entre-la-hw-678-y-el-max98357a" aria-label="Audio MAX98357A" aria-pressed="false" aria-controls="detalle-conexion">Audio</button>
+          <button type="button" data-topic="44-sensor-táctil-ttp223" aria-label="Sensor táctil TTP223" aria-pressed="false" aria-controls="detalle-conexion">Sensor táctil</button>
+        </div>
+      </div>
+      <div class="map-pair">
+        <button type="button" data-motor="M3" data-topic="conexiones-de-control-esp32-s3-a-los-drivers" aria-label="M3, trasero izquierdo" aria-pressed="false" aria-controls="detalle-conexion"><strong>M3</strong><small>Izquierdo</small></button>
+        <button type="button" data-motor="M4" data-topic="conexiones-de-control-esp32-s3-a-los-drivers" aria-label="M4, trasero derecho" aria-pressed="false" aria-controls="detalle-conexion"><strong>M4</strong><small>Derecho</small></button>
+      </div>
+      <span class="map-orientation">Parte trasera</span>
+    </div>
+    <div class="pin-map-detail" id="detalle-conexion" role="region" aria-labelledby="componente-seleccionado">
+      <h4 id="componente-seleccionado" aria-live="polite"></h4>
+      <dl class="pin-map-values"></dl>
+      <a class="pin-map-link" href="#conexiones-de-control-esp32-s3-a-los-drivers">Ver conexiones y notas completas</a>
+    </div>
+  </div>
+</div>
+<blockquote>
+<p><strong>La asignación oficial de GPIO se mantiene fija.</strong> No modificarla sin documentar y aprobar expresamente una nueva revisión del proyecto.</p>
+</blockquote>
+<h3 id="41-motores-y-tb6612fng">4.1 Motores y TB6612FNG</h3>
+<p>COZMITO utiliza <strong>dos módulos TB6612FNG</strong> para controlar cuatro motores GA12-N20. Cada TB6612FNG contiene dos canales de puente H independientes (A y B). El primer módulo se asigna a las ruedas delanteras y el segundo a las traseras.</p>
+<p>El firmware de prueba asociado es <strong><a href="https://github.com/locodescontrol/Cozmito/blob/main/COZMITO_TB6612FNG.ino">COZMITO_TB6612FNG.ino</a>, versión 2.0</strong>. Permite controlar los motores desde una página web por Wi-Fi, tanto individualmente como mediante órdenes de conducción general.</p>
+<h4 id="distribución-de-los-motores">4.1.1 Distribución física de los motores</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de identificador" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Identificador</th>
+<th scope="col">Posición</th>
+<th scope="col">Driver</th>
+<th scope="col">Canal</th>
+<th scope="col">Bornes de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Delantero izquierdo</td>
+<td>TB6612FNG 1 (delantero)</td>
+<td>A</td>
+<td>A01 / A02</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Delantero derecho</td>
+<td>TB6612FNG 1 (delantero)</td>
+<td>B</td>
+<td>B01 / B02</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Trasero izquierdo</td>
+<td>TB6612FNG 2 (trasero)</td>
+<td>A</td>
+<td>A01 / A02</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Trasero derecho</td>
+<td>TB6612FNG 2 (trasero)</td>
+<td>B</td>
+<td>B01 / B02</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los nombres de las salidas pueden aparecer como AO1/AO2 y BO1/BO2 en algunos módulos. Cada motor se conecta únicamente a las dos salidas de su canal. No conectes ningún terminal del motor directamente a un GPIO ni a GND.</p>
+<h4 id="conexiones-de-control-esp32-s3-a-los-drivers">4.1.2 Cableado de señales: HW-678 a los dos drivers</h4>
+<p>Conecta cada señal de control al GPIO indicado. Esta asignación es la asignación oficial de COZMITO V0.2 y se mantiene fija.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de driver / motor" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Driver / motor</th>
+<th scope="col">Pin del TB6612FNG</th>
+<th scope="col" style="text-align: right;">GPIO HW-678</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Driver 1 – M1 delantero izquierdo</td>
+<td>AIN1</td>
+<td style="text-align: right;">GPIO 4</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 1 – M1 delantero izquierdo</td>
+<td>AIN2</td>
+<td style="text-align: right;">GPIO 5</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 1 – M1 delantero izquierdo</td>
+<td>PWMA</td>
+<td style="text-align: right;">GPIO 6</td>
+<td>Velocidad PWM</td>
+</tr>
+<tr>
+<td>Driver 1 – M2 delantero derecho</td>
+<td>BIN1</td>
+<td style="text-align: right;">GPIO 7</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 1 – M2 delantero derecho</td>
+<td>BIN2</td>
+<td style="text-align: right;">GPIO 8</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 1 – M2 delantero derecho</td>
+<td>PWMB</td>
+<td style="text-align: right;">GPIO 9</td>
+<td>Velocidad PWM</td>
+</tr>
+<tr>
+<td>Driver 2 – M3 trasero izquierdo</td>
+<td>AIN1</td>
+<td style="text-align: right;">GPIO 10</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 2 – M3 trasero izquierdo</td>
+<td>AIN2</td>
+<td style="text-align: right;">GPIO 11</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 2 – M3 trasero izquierdo</td>
+<td>PWMA</td>
+<td style="text-align: right;">GPIO 12</td>
+<td>Velocidad PWM</td>
+</tr>
+<tr>
+<td>Driver 2 – M4 trasero derecho</td>
+<td>BIN1</td>
+<td style="text-align: right;">GPIO 13</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 2 – M4 trasero derecho</td>
+<td>BIN2</td>
+<td style="text-align: right;">GPIO 14</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Driver 2 – M4 trasero derecho</td>
+<td>PWMB</td>
+<td style="text-align: right;">GPIO 16</td>
+<td>Velocidad PWM</td>
+</tr>
+<tr>
+<td>Ambos drivers</td>
+<td>STBY</td>
+<td style="text-align: right;">GPIO 1</td>
+<td>Habilitación compartida</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>STBY compartido:</strong> conecta el pin STBY de ambos módulos al mismo GPIO 1. No conectes un STBY a un GPIO diferente. Cuando STBY está en LOW, los controladores quedan en espera; cuando está en HIGH, quedan habilitados. El firmware mantiene STBY en LOW durante la inicialización y lo pone en HIGH después de configurar los cuatro motores.</p>
+<h4 id="alimentación-de-los-dos-tb6612fng">4.1.3 Alimentación y tierras</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de pin de cada tb6612fng" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pin de cada TB6612FNG</th>
+<th scope="col">Conexión en COZMITO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM</td>
+<td>Positivo de la rama de motores del pack 2S, después de F2</td>
+</tr>
+<tr>
+<td>VCC</td>
+<td>3,3 V regulados de la HW-678</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND común</td>
+</tr>
+<tr>
+<td>STBY</td>
+<td>GPIO 1, compartido entre los dos drivers</td>
+</tr>
+<tr>
+<td>A01/A02</td>
+<td>Motor asignado al canal A</td>
+</tr>
+<tr>
+<td>B01/B02</td>
+<td>Motor asignado al canal B</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>VM es la alimentación de potencia de los motores. VCC alimenta la lógica del controlador.</strong> No intercambies estos pines.</li>
+<li>Une el negativo de la batería, GND de la HW-678 y GND de ambos drivers. La referencia común es necesaria para que las señales de control funcionen correctamente.</li>
+<li>No alimentes los motores desde el pin 3V3 o 5V de la ESP32-S3.</li>
+<li>La rama de motores debe salir del pack a través de la protección prevista para esa rama (F2). El dimensionamiento del fusible debe basarse en las corrientes reales y en los límites de los componentes, no en el valor impreso del BMS.</li>
+<li>El ESP32-S3 debe recibir alimentación regulada adecuada por una entrada admitida por la placa. No conectes el pack 2S directamente a 3V3 ni al USB.</li>
+<li>Mantén el cableado de potencia de motores separado de las señales lógicas cuando sea posible y utiliza conductores adecuados para la corriente.</li>
+</ul>
+<p><strong>Tensión de funcionamiento:</strong> el pack 2S entrega aproximadamente 7,4 V nominales y hasta 8,4 V recién cargado. Los motores GA12-N20 se identificaron como modelos de 12 V / 500 RPM según la información del vendedor; con el pack 2S trabajarán por debajo de su tensión nominal. No se debe asumir que la velocidad o el par serán los mismos que a 12 V.</p>
+<h4 id="414-cómo-controla-el-tb6612fng-cada-motor">4.1.4 Cómo controla el TB6612FNG cada motor</h4>
+<p>Cada canal dispone de dos entradas de dirección y una entrada PWM:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de in1" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IN1</th>
+<th scope="col">IN2</th>
+<th scope="col">PWM</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOW</td>
+<td>LOW</td>
+<td>0</td>
+<td>Salida detenida / rueda libre según el estado del puente</td>
+</tr>
+<tr>
+<td>HIGH</td>
+<td>LOW</td>
+<td>PWM</td>
+<td>Giro en un sentido eléctrico</td>
+</tr>
+<tr>
+<td>LOW</td>
+<td>HIGH</td>
+<td>PWM</td>
+<td>Giro en el sentido eléctrico contrario</td>
+</tr>
+<tr>
+<td>HIGH</td>
+<td>HIGH</td>
+<td>0</td>
+<td>Estado de frenado según la tabla lógica del fabricante</td>
+</tr>
+</tbody>
+</table></div>
+<p>El sentido físico de avance depende de cómo esté instalado cada motor y de la polaridad de sus cables. Por eso, durante la primera prueba debes verificar cada rueda por separado. Si un motor gira al revés, desconecta la alimentación y permuta sus dos cables de salida, o corrige la inversión de sentido en el firmware. No cambies la asignación de GPIO para resolver un problema de polaridad.</p>
+<p>La velocidad se regula mediante PWM en PWMA o PWMB. El firmware V2.0 configura PWM a <strong>18 kHz y 8 bits</strong>, por lo que el rango numérico teórico es 0–255. Sin embargo, limita el valor máximo a <strong>179 (aproximadamente 70 %)</strong> como medida conservadora de la prueba; este límite de software no garantiza que la corriente del motor sea segura.</p>
+<h4 id="415-compatibilidad-eléctrica-y-límites-de-corriente">4.1.5 Compatibilidad eléctrica y límites de corriente</h4>
+<p><strong>La compatibilidad entre los motores GA12-N20 y los TB6612FNG todavía debe verificarse antes de utilizar COZMITO con carga.</strong></p>
+<p>El TB6612FNG especifica aproximadamente <strong>1,0 A por canal como corriente de funcionamiento</strong> bajo las condiciones indicadas por el fabricante. Los valores mayores publicados como máximos absolutos o corrientes de pico no deben interpretarse como corriente continua admisible. La corriente de arranque y, especialmente, la corriente de bloqueo de un motorreductor puede superar ampliamente su consumo en vacío.</p>
+<p>Antes de instalar las ruedas o exigir carga:</p>
+<ol>
+<li>Obtén la hoja de datos exacta del motor o mide su corriente con un procedimiento controlado.</li>
+<li>Si se necesita medir corriente de bloqueo, utiliza una fuente de laboratorio con límite de corriente, protección y una prueba extremadamente breve. No mantengas el eje bloqueado ni conectes el motor directamente a una batería sin limitación.</li>
+<li>Compara la corriente de cada motor con las especificaciones reales del canal y la disipación térmica del módulo.</li>
+<li>Si el motor exige más corriente de la admisible, sustituye el driver por uno de mayor capacidad o utiliza motores compatibles. Un fusible de mayor amperaje no hace que un driver subdimensionado sea seguro.</li>
+</ol>
+<p>Consulta la <a href="https://toshiba.semicon-storage.com/info/TB6612FNG_datasheet_en_20141001.pdf?did=10660&amp;prodName=TB6612FNG">hoja de datos del TB6612FNG de Toshiba</a> para las condiciones eléctricas y térmicas.</p>
+<h4 id="sentido-de-giro-y-puesta-en-marcha">4.1.6 Prueba inicial y puesta en marcha</h4>
+<ol>
+<li>Desconecta la batería y revisa continuidad, polaridad y ausencia de cortocircuitos entre VM, VCC y GND.</li>
+<li>Comprueba que cada motor está conectado al canal y a la posición indicados en la tabla de distribución.</li>
+<li>Alimenta la lógica del driver desde 3,3 V y la potencia de motores desde la rama VM protegida.</li>
+<li>Carga el sketch de prueba y levanta el chasis para que las ruedas no toquen el suelo.</li>
+<li>Prueba M1, M2, M3 y M4 individualmente a baja velocidad. Confirma posición y sentido de giro.</li>
+<li>Detén los motores, corrige cualquier inversión con la alimentación desconectada y repite la prueba.</li>
+<li>Prueba avance, reversa y giros generales solo después de comprobar cada motor.</li>
+<li>Durante las pruebas, vigila calentamiento anormal, reinicios del ESP32, caída de tensión y olor o ruido inusual. Detén la prueba ante cualquier anomalía.</li>
+</ol>
+<p>No dejes los motores funcionando sin supervisión. La limitación PWM y el watchdog del firmware son medidas adicionales, no sustituyen fusibles, un driver correctamente dimensionado ni una alimentación segura.</p>
+<h3 id="42-pantalla-tft-st7789v2">4.2 Pantalla TFT ST7789V2</h3>
+<div class="table-wrap" role="region" aria-label="Tabla de señal del módulo" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Señal del módulo</th>
+<th scope="col">Conexión HW-678</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCL / SCK / CLK</td>
+<td>GPIO 15</td>
+</tr>
+<tr>
+<td>SDA / MOSI</td>
+<td>GPIO 17</td>
+</tr>
+<tr>
+<td>DC</td>
+<td>GPIO 18</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>GPIO 21</td>
+</tr>
+<tr>
+<td>RES / RST</td>
+<td>RST de la placa (pendiente de validación física)</td>
+</tr>
+<tr>
+<td>VCC</td>
+<td>3,3 V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND común</td>
+</tr>
+<tr>
+<td>BLK</td>
+<td>3,3 V, siempre encendida (si el módulo admite esta conexión)</td>
+</tr>
+</tbody>
+</table></div>
+<p>BLK no consume un GPIO con esta conexión. Para regular brillo por PWM en el futuro se necesitaría un GPIO libre y una nueva revisión. Comprobar físicamente el reset compartido; si la pantalla no inicializa de forma fiable, estudiar un reset independiente en una revisión posterior. En el firmware configurar ST7789, resolución 240 × 280 y el offset específico del panel.</p>
+<h3 id="43-audio-max98357a">4.3 Audio MAX98357A</h3>
+<p>COZMITO utiliza un <strong>MAX98357A</strong>, amplificador digital clase D con entrada I2S, para reproducir sonidos electrónicos mediante un parlante de <strong>4 Ω / 3 W</strong>. El firmware de prueba de referencia es <a href="https://github.com/locodescontrol/Cozmito/blob/main/COZMITO_MAX98357A.ino">COZMITO_MAX98357A.ino</a>, actualmente en la versión <strong>AUDIO V5.4</strong>.</p>
+<h4 id="conexiones-entre-la-hw-678-y-el-max98357a">Conexiones entre la HW-678 y el MAX98357A</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de pin del max98357a" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pin del MAX98357A</th>
+<th scope="col">Conexión en COZMITO</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN</td>
+<td>5 V regulados desde el LM2596</td>
+<td>Alimentación del amplificador</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND común</td>
+<td>Referencia eléctrica compartida</td>
+</tr>
+<tr>
+<td>DIN</td>
+<td>GPIO 2</td>
+<td>Datos de audio I2S</td>
+</tr>
+<tr>
+<td>BCLK / BCK</td>
+<td>GPIO 38</td>
+<td>Reloj de bits I2S</td>
+</tr>
+<tr>
+<td>LRC / L/RCLK / WS</td>
+<td>GPIO 47</td>
+<td>Reloj de palabra o selección de canal I2S</td>
+</tr>
+<tr>
+<td>SD / SD_MODE</td>
+<td>3,3 V</td>
+<td>Mantiene habilitado el amplificador</td>
+</tr>
+<tr>
+<td>GAIN</td>
+<td>GND</td>
+<td>Configuración de ganancia usada por el sketch V5.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conexión del parlante:</strong> conecta sus dos cables exclusivamente entre <strong>SPK+ y SPK−</strong> del módulo. Las salidas del MAX98357A son diferenciales (BTL): <strong>no conectes SPK− a GND</strong>, ni unas SPK+ o SPK− con la tierra de la placa.</p>
+<p><strong>Alimentación y montaje:</strong></p>
+<ul>
+<li>Alimenta VIN desde una salida regulada de 5 V. No conectes VIN directamente al pack 2S, ni uses el pin 3V3 de la ESP32 para alimentar el amplificador.</li>
+<li>Une GND del amplificador con GND de la HW-678 y el negativo de la alimentación regulada.</li>
+<li>SD en nivel alto habilita el amplificador; en nivel bajo lo coloca en apagado. La conexión a 3,3 V del proyecto mantiene el módulo activo. Comprueba la serigrafía de tu placa, porque algunos módulos pueden rotular este pin como SD o SD_MODE.</li>
+<li>El sketch V5.4 conecta GAIN a GND. Mantén esa configuración para reproducir la prueba documentada; la ganancia exacta depende del diseño del módulo y de la configuración del pin según la hoja de datos.</li>
+<li>Coloca el amplificador y sus cables de parlante lejos de las antenas y, en lo posible, separados del cableado de motores. Mantén las conexiones de alimentación cortas y con GND común.</li>
+</ul>
+<h4 id="formato-y-funcionamiento-del-audio">Formato y funcionamiento del audio</h4>
+<p>El firmware V5.4 genera el sonido en tiempo real mediante síntesis digital; no reproduce archivos MP3, WAV ni grabaciones preexistentes. La configuración de audio es:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de parámetro" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parámetro</th>
+<th scope="col">Configuración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interfaz</td>
+<td>I2S, salida mono</td>
+</tr>
+<tr>
+<td>Frecuencia de muestreo</td>
+<td>22.050 Hz</td>
+</tr>
+<tr>
+<td>Resolución</td>
+<td>16 bits</td>
+</tr>
+<tr>
+<td>Buffer de audio</td>
+<td>256 muestras</td>
+</tr>
+<tr>
+<td>Volumen maestro inicial</td>
+<td>0,70 (escala digital de 0,1 a 1,0)</td>
+</tr>
+<tr>
+<td>Controlador</td>
+<td>ESP32-S3 HW-678 N16R8</td>
+</tr>
+<tr>
+<td>Amplificador</td>
+<td>MAX98357A</td>
+</tr>
+<tr>
+<td>Parlante de referencia</td>
+<td>4 Ω / 3 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>La biblioteca combina varias técnicas para darle a COZMITO una identidad sonora robótica:</p>
+<ul>
+<li><strong>Síntesis FM:</strong> crea tonos electrónicos y timbres metálicos mediante modulación de frecuencia.</li>
+<li><strong>Ondas de pulso y chiptune:</strong> genera bips definidos y secuencias de estilo videojuego; usa PolyBLEP para reducir el aliasing en la onda de pulso.</li>
+<li><strong>Voz robótica tipo vocoder:</strong> sintetiza sílabas sin palabras reconocibles y mezcla transiciones entre las vocales U, O, A, E e I mediante formantes.</li>
+<li><strong>Charla de droide:</strong> combina notas aleatorias de una escala pentatónica para producir balbuceos electrónicos con intención musical.</li>
+<li><strong>Bitcrusher y reducción de frecuencia de muestreo:</strong> añaden textura digital retro o de baja resolución.</li>
+<li><strong>Modulación en anillo, vibrato y ruido:</strong> permiten crear sonidos metálicos, temblorosos, ásperos o expresivos.</li>
+<li><strong>Barridos de frecuencia (glissandos), envolventes y limitación suave:</strong> dan movimiento a los tonos y suavizan los comienzos y finales para reducir clics.</li>
+</ul>
+<h4 id="biblioteca-de-sonidos-incluida">Biblioteca de sonidos incluida</h4>
+<p>El sketch V5.4 contiene <strong>24 efectos sonoros</strong>, seleccionables individualmente:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de n.º" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">N.º</th>
+<th scope="col">Sonido</th>
+<th scope="col">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Inicio</td>
+<td>Arranque electrónico, bips de sistema y chirrido de activación</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Saludo</td>
+<td>Vocalización robótica amistosa ascendente</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Felicidad</td>
+<td>Arpegio mayor tipo chiptune y gorjeo electrónico</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Emoción</td>
+<td>Escalera de datos ascendente y chillido alegre</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Risa</td>
+<td>Secuencia de sílabas robóticas repetidas</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Curiosidad</td>
+<td>Balbuceo de droide y tono final de pregunta</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Duda</td>
+<td>Vocalización vacilante, como “uhm… ¿ehm?”</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Sí</td>
+<td>Confirmación breve con dos tonos ascendentes</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Sí rápido</td>
+<td>Tres bips digitales rápidos</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>No</td>
+<td>Vocalización descendente de rechazo</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Enfado</td>
+<td>Dos gruñidos electrónicos graves</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Impaciencia</td>
+<td>Golpecitos digitales y suspiro robótico</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Tristeza</td>
+<td>Lamento lento con voz temblorosa</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Decepción</td>
+<td>Descenso escalonado de tonos digitales</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Llanto</td>
+<td>Tres quejidos electrónicos descendentes</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Sueño</td>
+<td>Arrullo lento que se desvanece y sonido de motor apagándose</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Bostezo</td>
+<td>Vocalización larga que sube y luego cae</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>Sorpresa</td>
+<td>Tono agudo ascendente seguido de una vocalización grave</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Confusión</td>
+<td>Balbuceo caótico y caída de tonos</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Despedida</td>
+<td>Dos tonos de despedida y sonido de apagado</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>Pensando</td>
+<td>Pulsos rápidos de procesamiento y tono de resolución</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>Escaneo</td>
+<td>Barrido ascendente/descendente y ping metálico</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>Alerta</td>
+<td>Sirena electrónica alternando dos tonos</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>Error</td>
+<td>Zumbido grave con caída de frecuencia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los sonidos usan variaciones de frecuencia, duración y algunos parámetros aleatorios; por eso, una misma reproducción puede tener pequeñas diferencias y no ser exactamente idéntica cada vez.</p>
+<h4 id="control-desde-el-monitor-serie">Control desde el Monitor Serie</h4>
+<p>La versión V5.4 permite probar la biblioteca sin interfaz web. Abre el Monitor Serie del IDE de Arduino a <strong>115200 baudios</strong>, escribe el número correspondiente y pulsa Enter.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de comando" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">Comando</th>
+<th scope="col">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>Mostrar nuevamente el menú</td>
+</tr>
+<tr>
+<td style="text-align: right;">1–24</td>
+<td>Reproducir el efecto indicado en la tabla</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>Reproducir los 24 sonidos en secuencia</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td>Subir el volumen maestro en pasos de 0,1</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td>Bajar el volumen maestro en pasos de 0,1</td>
+</tr>
+</tbody>
+</table></div>
+<p>El volumen digital se limita al intervalo de 0,1 a 1,0. Al iniciar, el programa muestra el menú y reproduce automáticamente el sonido de inicio. Para cambiar el volumen, envía 26 o 27 varias veces y observa el valor informado por el Monitor Serie.</p>
+<h4 id="recomendaciones-de-volumen-y-pruebas">Recomendaciones de volumen y pruebas</h4>
+<ul>
+<li>El parlante previsto es de 4 Ω / 3 W. Comienza con el volumen maestro bajo y súbelo gradualmente.</li>
+<li>Si el sonido se escucha áspero, saturado o distorsionado, baja el volumen con el comando 27. No intentes corregir la distorsión subiendo la ganancia del amplificador.</li>
+<li>La potencia real depende de la tensión de alimentación, la carga, la placa del módulo, la refrigeración y la señal. No se debe asumir que el parlante recibirá continuamente 3 W.</li>
+<li>Comprueba que el LM2596 mantenga 5 V estables mientras se reproduce audio. Si la alimentación cae o el módulo se calienta de forma anormal, detén la prueba y revisa el cableado y la fuente.</li>
+<li>Los 24 sonidos están asociados a perfiles faciales individuales en el firmware principal. El TTP223 también dispone de toque corto, doble toque y pulsación larga; queda pendiente la validación física.</li>
+</ul>
+<p>Referencia técnica: <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf">hoja de datos oficial MAX98357A/MAX98357B — Analog Devices</a>.</p>
+<h3 id="44-sensor-táctil-ttp223">4.4 Sensor táctil TTP223</h3>
+<p>El TTP223 de 14,6 × 10,7 mm detectará el toque sobre una zona de la carcasa para activar reacciones visuales y sonoras.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de pin" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pin</th>
+<th scope="col">Conexión prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>3,3 V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND común</td>
+</tr>
+<tr>
+<td>OUT</td>
+<td><strong>GPIO 41</strong> de la HW-678</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Alimentar a 3,3 V para mantener OUT dentro del nivel lógico de la ESP32-S3.</li>
+<li>OUT es una señal digital de detección/no detección; no mide presión ni distingue por sí sola una caricia de un golpe.</li>
+<li><strong>Referencia histórica. Gestos implementados en <code>COZMITO_MAIN_V0.5.ino</code>:</strong> toque corto = felicidad (sonido 3); doble toque dentro de 380 ms = sorpresa (sonido 18); mantener pulsado 900 ms = pensando (sonido 21).</li>
+<li>La detección es no bloqueante: el firmware sigue atendiendo la pantalla, el audio, el Wi-Fi y la seguridad de motores. Cada gesto dispara su sonido y expresión sincronizados; la cara vuelve a reposo automáticamente al terminar el tiempo de expresión.</li>
+<li>Confirmar la polaridad y el modo de salida del módulo real. El comportamiento habitual puede ser activo en HIGH, pero debe verificarse.</li>
+<li>Ubicarlo detrás de una zona no metálica, preferentemente en la parte superior de la cabeza. Evitar metal, tornillos y cables de potencia cerca de la zona sensible.</li>
+<li>La sensibilidad depende del módulo y del material/grosor de la carcasa; probar con el montaje definitivo.</li>
+<li><strong>Asignación seleccionada para COZMITO: GPIO 41 (<code>TOUCH_PIN 41</code>).</strong> Se reserva para la salida OUT del TTP223.</li>
+<li>GPIO 41 también tiene una función alternativa JTAG (MTDI). Al utilizarlo para el TTP223, no se podrá utilizar esa señal para depuración JTAG externa.</li>
+<li>Antes de soldar, comprobar en el esquema de la HW-678 V0.0 que GPIO 41 esté expuesto en el conector de la placa. No conectar el TTP223 si la revisión física de la placa no expone ese pin.</li>
+</ul>
+<p>Para los cinco gestos actuales, consulta el <a href="#512-control-táctil-con-ttp223">control táctil en el firmware V0.6</a>.</p>
+<h3 id="45-gpio-reservados-y-precauciones">4.5 GPIO reservados y precauciones</h3>
+<div class="table-wrap" role="region" aria-label="Tabla de gpio" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">GPIO</th>
+<th scope="col">Motivo para evitarlo o reservarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 3, 45, 46</td>
+<td>Pines de configuración de arranque (strapping)</td>
+</tr>
+<tr>
+<td>35, 36, 37</td>
+<td>Asociados a la memoria octal de esta variante ESP32-S3 N16R8</td>
+</tr>
+<tr>
+<td>19, 20</td>
+<td>USB nativo D− / D+</td>
+</tr>
+<tr>
+<td>48</td>
+<td>LED RGB integrado de la placa, según la variante HW-678</td>
+</tr>
+<tr>
+<td>39, 40, 42</td>
+<td>Funciones alternativas JTAG; reservar mientras se use depuración JTAG</td>
+</tr>
+<tr>
+<td>41</td>
+<td><strong>Asignado a OUT del TTP223</strong>; también es JTAG MTDI, por lo que esa función JTAG no estará disponible</td>
+</tr>
+<tr>
+<td>43, 44</td>
+<td>UART0 / depuración; reservar mientras se necesite esa interfaz</td>
+</tr>
+</tbody>
+</table></div>
+<p>La disponibilidad eléctrica y las funciones de cada pin deben comprobarse con el esquema de la HW-678 V0.0 antes de soldar definitivamente. La lista es una guía conservadora para esta placa; no sustituye su esquema eléctrico.</p>
+</section>
+<section class="chapter" aria-labelledby="5-comportamiento-del-robot">
+<h2 id="5-comportamiento-del-robot"><span>05</span>Comportamiento del robot</h2>
+<h3 id="51-expresiones">5.1 Expresiones</h3>
+<p>La TFT ST7789V2 es el rostro animado de COZMITO. El firmware principal incorpora <strong>24 perfiles faciales</strong>, uno asociado a cada sonido de la biblioteca. Cada perfil modifica la anchura y altura de los ojos, la asimetría, la inclinación de los párpados, la curvatura inferior, la dirección de la mirada y el ritmo del parpadeo.</p>
+<p>La mejora visual añade <strong>iris y pupilas con movimiento propio</strong> dentro de cada ojo, además de los brillos superiores. Esto da profundidad y permite que la mirada parezca enfocarse. Se mantienen las transiciones suaves, los micro movimientos y el parpadeo natural.</p>
+<p>Los ojos conservan el <strong>color azul</strong>. No cambian de color según la emoción: las diferencias se expresan mediante el diseño, la mirada y la animación.</p>
+<h4 id="511-asociación-de-sonidos-y-expresiones">5.1.1 Asociación de sonidos y expresiones</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de sonido" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Sonido</th>
+<th scope="col">Expresión visual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Inicio</td>
+<td>Sorprendido</td>
+</tr>
+<tr>
+<td>2 Saludo</td>
+<td>Saludo amistoso</td>
+</tr>
+<tr>
+<td>3 Felicidad</td>
+<td>Feliz</td>
+</tr>
+<tr>
+<td>4 Emoción</td>
+<td>Emocionado</td>
+</tr>
+<tr>
+<td>5 Risa</td>
+<td>Ojos de risa</td>
+</tr>
+<tr>
+<td>6 Curiosidad</td>
+<td>Curioso</td>
+</tr>
+<tr>
+<td>7 Duda</td>
+<td>Confundido</td>
+</tr>
+<tr>
+<td>8 Sí</td>
+<td>Afirmativo</td>
+</tr>
+<tr>
+<td>9 Sí rápido</td>
+<td>Afirmativo rápido</td>
+</tr>
+<tr>
+<td>10 No</td>
+<td>Negativo</td>
+</tr>
+<tr>
+<td>11 Enfado</td>
+<td>Enfadado</td>
+</tr>
+<tr>
+<td>12 Impaciencia</td>
+<td>Impaciente</td>
+</tr>
+<tr>
+<td>13 Tristeza</td>
+<td>Triste</td>
+</tr>
+<tr>
+<td>14 Decepción</td>
+<td>Decepcionado</td>
+</tr>
+<tr>
+<td>15 Llanto</td>
+<td>Llorando</td>
+</tr>
+<tr>
+<td>16 Sueño</td>
+<td>Dormido</td>
+</tr>
+<tr>
+<td>17 Bostezo</td>
+<td>Bostezo</td>
+</tr>
+<tr>
+<td>18 Sorpresa</td>
+<td>Sorprendido</td>
+</tr>
+<tr>
+<td>19 Confusión</td>
+<td>Confundido</td>
+</tr>
+<tr>
+<td>20 Despedida</td>
+<td>Despedida</td>
+</tr>
+<tr>
+<td>21 Pensando</td>
+<td>Pensando</td>
+</tr>
+<tr>
+<td>22 Escaneo</td>
+<td>Escaneando</td>
+</tr>
+<tr>
+<td>23 Alerta</td>
+<td>Alerta</td>
+</tr>
+<tr>
+<td>24 Error</td>
+<td>Error</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="512-control-táctil-con-ttp223">5.1.2 Control táctil con TTP223</h4>
+<p>El TTP223 se conecta con VCC a 3,3 V, GND a GND común y OUT a <strong>GPIO 41</strong>. El firmware principal V0.6 reconoce cinco acciones:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de gesto" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Gesto</th>
+<th scope="col">Tiempo / criterio</th>
+<th scope="col">Acción registrada</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toque corto</td>
+<td>Un toque breve; se espera a que venza la ventana de agrupación de 500 ms</td>
+<td>Saludar</td>
+<td>Sonido 2 y expresión de saludo</td>
+</tr>
+<tr>
+<td>Doble toque</td>
+<td>Dos toques dentro de la ventana de 500 ms</td>
+<td>Reír</td>
+<td>Sonido 5 y expresión de risa</td>
+</tr>
+<tr>
+<td>Triple toque</td>
+<td>Tres toques dentro de la ventana de 500 ms</td>
+<td>Mostrar curiosidad</td>
+<td>Sonido 6 y expresión curiosa</td>
+</tr>
+<tr>
+<td>Pulsación larga</td>
+<td>Mantener entre 0,9 s y menos de 3 s</td>
+<td>Alternar dormir / despertar</td>
+<td>Al dormir, sonido 16; al despertar, sonido 1</td>
+</tr>
+<tr>
+<td>Pulsación de seguridad</td>
+<td>Mantener 3 s o más y soltar</td>
+<td>Parada total de motores</td>
+<td>Detiene M1, M2, M3 y M4 inmediatamente y reproduce alerta (sonido 23)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cómo se reconoce cada gesto</strong></p>
+<ul>
+<li>El antirrebote exige 35 ms de estabilidad antes de aceptar un cambio del sensor.</li>
+<li>Los toques breves se agrupan durante 500 ms. La acción se ejecuta cuando termina esa ventana, para dar tiempo a detectar un segundo o tercer toque.</li>
+<li>La pulsación larga se evalúa al soltar el sensor: entre 0,9 s y menos de 3 s cambia el estado de sueño.</li>
+<li>Una pulsación de 3 s o más tiene prioridad sobre los gestos normales: cancela cualquier toque pendiente, llama a <code>stopAllMotors()</code> y registra la parada.</li>
+<li>Los eventos se imprimen en el Monitor Serie a 115200 baudios con el prefijo <code>[TOUCH]</code>.</li>
+</ul>
+<p><strong>Inicialización y cableado</strong></p>
+<ul>
+<li>Al arrancar se lee el estado actual del pin y se limpian los contadores de gestos para evitar interpretar un sensor ya activo como un toque nuevo.</li>
+<li>El módulo debe entregar HIGH al tocar, según <code>TOUCH_ACTIVE HIGH</code>; si tu versión trabaja en LOW, ajusta esa constante.</li>
+<li>La sensibilidad y la ventana de agrupación deben probarse con el sensor montado detrás de la carcasa.</li>
+<li>La parada táctil es una función auxiliar de software: no sustituye un interruptor físico de emergencia ni una desconexión eléctrica accesible.</li>
+<li>GPIO 41 también tiene función alternativa JTAG MTDI; al usarlo para el TTP223 se renuncia a esa función JTAG.</li>
+</ul>
+<h3 id="52-audio">5.2 Sistema de audio</h3>
+<p>El sistema de audio de COZMITO utiliza un <strong>MAX98357A</strong>, un amplificador digital clase D con entrada I2S, conectado a un parlante de <strong>4 Ω / 3 W</strong>. El firmware de referencia es <strong>COZMITO AUDIO V5.4</strong>.</p>
+<p>El objetivo es que el robot se comunique mediante sonidos electrónicos originales, breves y expresivos. No reproduce voz humana grabada, archivos MP3/WAV ni palabras inteligibles: los sonidos se generan en tiempo real a partir de osciladores, envolventes, modulaciones y secuencias de notas.</p>
+<p><strong>Archivos de referencia</strong></p>
+<ul>
+<li>Firmware de prueba: <a href="https://github.com/locodescontrol/Cozmito/blob/main/COZMITO_MAX98357A.ino">COZMITO_MAX98357A.ino</a></li>
+<li>Este firmware permite probar el amplificador y la biblioteca de sonidos de forma independiente al firmware general del robot.</li>
+</ul>
+<h4 id="521-conexión-del-max98357a">5.2.1 Conexión del MAX98357A</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de max98357a" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">MAX98357A</th>
+<th scope="col">HW-678 ESP32-S3-N16R8</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN</td>
+<td>5 V regulados desde LM2596</td>
+<td>Alimentación del amplificador</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND común</td>
+<td>Referencia eléctrica</td>
+</tr>
+<tr>
+<td>DIN</td>
+<td>GPIO 2</td>
+<td>Datos de audio I2S</td>
+</tr>
+<tr>
+<td>BCLK / BCK</td>
+<td>GPIO 38</td>
+<td>Reloj de bits I2S</td>
+</tr>
+<tr>
+<td>LRC / WS</td>
+<td>GPIO 47</td>
+<td>Selección de palabra / reloj de canal</td>
+</tr>
+<tr>
+<td>SD / SD_MODE</td>
+<td>3,3 V</td>
+<td>Habilitación del amplificador, según el módulo utilizado</td>
+</tr>
+<tr>
+<td>GAIN</td>
+<td>GND</td>
+<td>Configuración de ganancia usada por el firmware de referencia</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conexión del parlante:</strong> conectar sus dos terminales exclusivamente a <strong>SPK+ y SPK−</strong> del MAX98357A. La salida es de tipo puente (BTL): <strong>SPK− no es GND y nunca debe conectarse a tierra</strong>. No conectar un terminal del parlante a GND.</p>
+<p><strong>Alimentación y montaje</strong></p>
+<ul>
+<li>Utilizar una fuente regulada de 5 V para VIN. Comprobar con multímetro la salida del LM2596 antes de conectar el amplificador.</li>
+<li>Unir las tierras de la fuente, el ESP32-S3 y el amplificador.</li>
+<li>Mantener los cables del parlante y de alimentación alejados, en lo posible, de las señales de pantalla y de otros cables sensibles.</li>
+<li>No alimentar VIN con 7,4–8,4 V directamente desde el pack 2S.</li>
+<li>El pin GAIN configura la ganancia del módulo; la conexión a GND corresponde al montaje de referencia V5.4. Verificar la serigrafía y documentación de la placa concreta antes de cambiarla.</li>
+<li>La conexión SD a 3,3 V mantiene habilitado el amplificador en el módulo de referencia. No dejarlo flotante.</li>
+<li>El volumen digital del firmware no sustituye el ajuste eléctrico de ganancia ni permite superar la potencia segura del parlante.</li>
+</ul>
+<h4 id="522-formato-y-generación-de-audio">5.2.2 Formato y generación de audio</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de parámetro" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parámetro</th>
+<th scope="col">Valor del firmware V5.4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interfaz</td>
+<td>I2S, transmisión desde el ESP32-S3</td>
+</tr>
+<tr>
+<td>Frecuencia de muestreo</td>
+<td>22.050 muestras por segundo (22,05 kHz)</td>
+</tr>
+<tr>
+<td>Resolución de muestra</td>
+<td>16 bits</td>
+</tr>
+<tr>
+<td>Canales</td>
+<td>Mono</td>
+</tr>
+<tr>
+<td>Tamaño del bloque de procesamiento</td>
+<td>256 muestras</td>
+</tr>
+<tr>
+<td>Volumen maestro inicial</td>
+<td>0,70 (escala digital de 0,1 a 1,0)</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>MAX98357A hacia parlante de 4 Ω / 3 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>El programa sintetiza las muestras en tiempo real y las envía al amplificador por I2S. No necesita una tarjeta SD ni archivos de audio. El firmware contempla las diferencias de API entre versiones principales del core Arduino-ESP32 y comprueba las escrituras I2S, incluyendo escrituras parciales. Si ocurre un fallo de transmisión, informa el error una sola vez y anuncia cuando el audio se recupera.</p>
+<h4 id="523-biblioteca-de-sonidos">5.2.3 Biblioteca de sonidos</h4>
+<p>El firmware V5.4 contiene 24 efectos seleccionables individualmente. Los números de la primera columna son los comandos que se introducen en el Monitor Serie.</p>
+<div class="table-wrap" role="region" aria-label="Tabla de n.º" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">N.º</th>
+<th scope="col">Nombre</th>
+<th scope="col">Descripción sonora / intención</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Inicio</td>
+<td>Arranque de motor, tres tonos de sistema y chirrido ascendente de confirmación</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Saludo</td>
+<td>Secuencia de vocales robóticas con final ascendente y amistoso</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Felicidad</td>
+<td>Arpegio mayor tipo chiptune seguido de un gorjeo electrónico</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Emoción</td>
+<td>Escalera de datos ascendente, chillido y trinos agudos</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Risa</td>
+<td>Repetición rítmica de sílabas robóticas agudas</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Curiosidad</td>
+<td>Pequeña charla de droide y tono ascendente como pregunta</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Duda</td>
+<td>Dos sílabas vocoder descendentes y un bip final</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Sí</td>
+<td>Dos tonos ascendentes de confirmación</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Sí rápido</td>
+<td>Tres bips digitales cortos y ascendentes</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>No</td>
+<td>Vocalización robótica descendente</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Enfado</td>
+<td>Tres gruñidos graves con textura áspera y descendente</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Impaciencia</td>
+<td>Golpecitos digitales repetidos y suspiro robótico</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Tristeza</td>
+<td>Dos lamentos lentos, graves y temblorosos</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Decepción</td>
+<td>Descenso de tono en escalones, como datos que se apagan</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Llanto</td>
+<td>Tres quejidos descendentes con vibrato</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Sueño</td>
+<td>Arrullo suave y descendente que termina como un motor que se detiene</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Bostezo</td>
+<td>Vocalización larga que sube lentamente y cae de forma prolongada</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>Sorpresa</td>
+<td>Deslizamiento agudo rápido seguido de una vocalización de asombro</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Confusión</td>
+<td>Charla irregular de droide y caída de datos escalonada</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Despedida</td>
+<td>Dos tonos cortos y motor que se apaga</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>Pensando</td>
+<td>Serie de pulsos de datos de frecuencia variable y tono de cierre</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>Escaneo</td>
+<td>Barrido ascendente y descendente tipo servo, seguido de ping metálico</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>Alerta</td>
+<td>Sirena electrónica alternando dos frecuencias, repetida tres veces</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>Error</td>
+<td>Zumbido grave con caída de frecuencia</td>
+</tr>
+</tbody>
+</table></div>
+<p>Algunas secuencias incorporan pequeñas variaciones aleatorias de frecuencia, duración o selección de notas para evitar que cada repetición sea matemáticamente idéntica.</p>
+<h4 id="524-técnicas-de-síntesis-utilizadas">5.2.4 Técnicas de síntesis utilizadas</h4>
+<p>El motor de audio combina distintas técnicas para dar identidad a cada efecto:</p>
+<ul>
+<li><strong>Modulación de frecuencia (FM):</strong> combina una señal portadora con otra moduladora para producir timbres electrónicos, metálicos o similares a un droide.</li>
+<li><strong>Ondas seno y triángulo:</strong> generan tonos puros y sonidos más suaves o redondeados.</li>
+<li><strong>Onda de pulso / chiptune:</strong> produce bips de carácter digital. La corrección <strong>PolyBLEP</strong> reduce el aliasing en los cambios bruscos de la onda.</li>
+<li><strong>Vocoder sintético por formantes:</strong> utiliza una fuente de diente de sierra y dos filtros resonantes. Los formantes se desplazan entre cinco posiciones asociadas a las vocales U, O, A, E e I; esto crea sílabas robóticas sin grabaciones de voz.</li>
+<li><strong>Charla de droide:</strong> genera secuencias de notas sobre una escala pentatónica mayor, en vez de elegir frecuencias completamente aleatorias.</li>
+<li><strong>Bitcrusher:</strong> reduce la cantidad de niveles digitales para conseguir una textura retro de baja resolución.</li>
+<li><strong>Reducción de frecuencia de muestreo:</strong> mantiene muestras durante varios pasos para obtener un efecto digital más áspero.</li>
+<li><strong>Modulación en anillo:</strong> mezcla la señal con una oscilación adicional para producir sonidos metálicos.</li>
+<li><strong>Vibrato:</strong> modula ligeramente la frecuencia para dar movimiento y temblor a ciertos sonidos.</li>
+<li><strong>Ruido controlado:</strong> agrega aspereza o textura mecánica cuando el timbre lo requiere.</li>
+<li><strong>Glissandos:</strong> desplazan la frecuencia entre un valor inicial y uno final; algunos se realizan en escalones para simular procesamiento de datos.</li>
+<li><strong>Envolventes de ataque y liberación:</strong> suavizan el inicio y el final de cada nota para reducir clics.</li>
+<li><strong>Limitación suave:</strong> aplica una curva de saturación controlada para contener picos digitales.</li>
+</ul>
+<p>Los timbres se construyen con parámetros como forma de onda, relación e intensidad FM, vibrato, ciclo de trabajo del pulso, cantidad de ruido, frecuencia y mezcla de modulación en anillo, profundidad de bitcrusher, reducción de muestreo y tiempos de ataque/liberación.</p>
+<h4 id="525-control-desde-el-monitor-serie">5.2.5 Control desde el Monitor Serie</h4>
+<p>Para probar el módulo de forma independiente:</p>
+<ol>
+<li>Cargar el archivo <code>COZMITO_MAX98357A.ino</code> en la HW-678 ESP32-S3-N16R8.</li>
+<li>Comprobar el cableado de alimentación, I2S y parlante antes de encender.</li>
+<li>Abrir el Monitor Serie del IDE de Arduino a <strong>115200 baudios</strong>.</li>
+<li>Seleccionar el ajuste de línea <strong>Nueva línea</strong> o <strong>Ambos NL y CR</strong>. El firmware también procesa una entrada si se deja el Monitor Serie sin ajuste de línea y transcurren aproximadamente 250 ms desde el último carácter.</li>
+<li>Escribir el número del sonido o comando y pulsar Enter.</li>
+</ol>
+<div class="table-wrap" role="region" aria-label="Tabla de comando" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">Comando</th>
+<th scope="col">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>Mostrar nuevamente el menú</td>
+</tr>
+<tr>
+<td style="text-align: right;">1–24</td>
+<td>Reproducir el efecto correspondiente de la biblioteca</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>Reproducir los 24 efectos en orden, con pausas entre ellos</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td>Subir el volumen maestro en 0,1</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td>Bajar el volumen maestro en 0,1</td>
+</tr>
+</tbody>
+</table></div>
+<p>El volumen se limita por software al intervalo <strong>0,1–1,0</strong> y comienza en <strong>0,70</strong> después de reiniciar la placa. Los cambios realizados con 26 y 27 son temporales: no se guardan en memoria y vuelven al valor inicial al reiniciar. Cada ajuste de volumen reproduce un sonido breve de confirmación.</p>
+<p>El menú se muestra al iniciar y al enviar el comando 0. Si se introduce un número no válido, el firmware indica que se debe enviar 0 para volver a mostrar el menú. La entrada admite únicamente números.</p>
+<h4 id="526-ajuste-del-carácter-sonoro">5.2.6 Ajuste del carácter sonoro</h4>
+<p>Los parámetros internos de los timbres permiten modificar el carácter de los efectos. Como orientación para futuras pruebas:</p>
+<ul>
+<li><strong>Más digital o retro:</strong> reducir el parámetro <code>bits</code> (por ejemplo, de 8 a 6) o aumentar <code>sub</code>.</li>
+<li><strong>Más metálico:</strong> aumentar con moderación <code>ringMezcla</code> o <code>fmIndex</code>.</li>
+<li><strong>Más suave:</strong> aumentar los tiempos de ataque y liberación o seleccionar el timbre suave.</li>
+<li><strong>Menos volumen o distorsión:</strong> reducir <code>masterVol</code> con el comando 27 y comprobar la alimentación, la ganancia y el parlante.</li>
+</ul>
+<p>Conviene modificar un parámetro a la vez y probar a volumen bajo. Una señal digital sin recorte no garantiza por sí sola que el parlante o el amplificador estén dentro de sus límites eléctricos.</p>
+<h4 id="527-integración-futura-con-el-comportamiento-del-robot">5.2.7 Integración con el comportamiento del robot</h4>
+<p>La biblioteca V5.4 contiene 24 efectos y puede probarse de forma independiente desde el Monitor Serie. Además, el firmware principal <code>COZMITO_MAIN_V0.5.ino</code> integra la cola de audio con las 24 expresiones: al solicitar un sonido, la cara adopta la emoción correspondiente y vuelve a reposo automáticamente después de su intervalo. Los efectos 16 (sueño) y 17 (bostezo) mantienen una expresión más prolongada.</p>
+<p>La interfaz web también permite disparar cualquiera de los 24 sonidos y controlar el volumen. La sincronización está implementada en software; debe validarse físicamente que cada gesto visual y cada efecto sonoro se perciban correctamente en la pantalla y el parlante reales.</p>
+<h3 id="53-control-inalámbrico">5.3 Control inalámbrico y firmware de motores</h3>
+<p>El firmware de prueba <strong>COZMITO_TB6612FNG.ino V2.0</strong> crea una interfaz web alojada en la HW-678 ESP32-S3-N16R8. El usuario conecta la placa a una red Wi-Fi existente y abre la dirección IP que aparece en el Monitor Serie. Desde el navegador puede conducir el robot completo o controlar cada motor por separado.</p>
+<p><strong>Archivo de referencia:</strong> <a href="https://github.com/locodescontrol/Cozmito/blob/main/COZMITO_TB6612FNG.ino">COZMITO_TB6612FNG.ino</a>.</p>
+<h4 id="531-requisitos-y-configuración">5.3.1 Requisitos y configuración</h4>
+<ul>
+<li>Placa: HW-678 ESP32-S3-N16R8.</li>
+<li>Dos módulos TB6612FNG cableados según la sección 4.1.</li>
+<li>Arduino IDE con el core Arduino-ESP32 y las bibliotecas incluidas en el core: <code>WiFi.h</code>, <code>WebServer.h</code> y <code>esp_arduino_version.h</code>.</li>
+<li>Conexión a una red Wi-Fi de 2,4 GHz compatible con el ESP32-S3.</li>
+<li>Navegador web en un teléfono, tableta o computador conectado a la misma red local.</li>
+</ul>
+<p>Antes de compilar, configura <code>WIFI_SSID</code> y <code>WIFI_PASSWORD</code> con las credenciales de tu red. No publiques contraseñas reales en repositorios públicos ni compartas capturas que las muestren. Si una contraseña real ya quedó expuesta en el repositorio, cámbiala y reemplázala por una configuración privada.</p>
+<h4 id="532-inicio-y-acceso-a-la-interfaz">5.3.2 Inicio y acceso a la interfaz</h4>
+<ol>
+<li>Verifica el cableado y coloca el robot sobre un soporte para que las cuatro ruedas queden levantadas.</li>
+<li>Carga <code>COZMITO_TB6612FNG.ino</code> en la HW-678.</li>
+<li>Abre el Monitor Serie a <strong>115200 baudios</strong>.</li>
+<li>Espera el mensaje de conexión Wi-Fi. Si la conexión se completa, el programa imprime la dirección IP local.</li>
+<li>Conecta el teléfono o computador a la misma red Wi-Fi y escribe esa dirección IP en el navegador.</li>
+<li>Se abrirá la página <strong>COZMITO – Control de motores Wi-Fi</strong>.</li>
+</ol>
+<p>El firmware espera hasta 20 segundos durante el intento inicial de conexión. Si no logra conectarse, muestra un aviso y vuelve a intentar cada 10 segundos. El servidor web se inicia igualmente, pero la página solo será accesible desde la red si la placa tiene conectividad y una dirección alcanzable.</p>
+<h4 id="533-modos-de-control-de-la-página-web">5.3.3 Modos de control de la página web</h4>
+<p><strong>Modo CONDUCCIÓN</strong></p>
+<ul>
+<li>Cruceta para avanzar, retroceder, girar a la izquierda y girar a la derecha.</li>
+<li>Los giros se realizan sobre el propio eje mediante inversión de los motores de cada lado.</li>
+<li>Un control deslizante ajusta la velocidad general entre 10 % y 70 %.</li>
+<li>Mientras se mantiene pulsado un botón de dirección, el navegador envía la orden repetidamente cada 200 ms.</li>
+<li>Al soltar el botón, pulsar STOP o cambiar de modo, la página envía una orden de parada total.</li>
+</ul>
+<p><strong>Modo INDIVIDUAL</strong></p>
+<ul>
+<li>Presenta una tarjeta para cada uno de los cuatro motores: delantero izquierdo, delantero derecho, trasero izquierdo y trasero derecho.</li>
+<li>Cada tarjeta dispone de un control de velocidad entre 0 % y 70 %, botones ADELANTE y REVERSA y un botón STOP.</li>
+<li>Los motores pueden accionarse de forma independiente para verificar cableado, dirección y respuesta.</li>
+<li>El botón DETENER TODOS LOS MOTORES detiene los cuatro canales.</li>
+</ul>
+<p>La velocidad elegida en la página se convierte a un valor PWM de 8 bits y se limita a 179. El porcentaje mostrado en la interfaz es una referencia del control deslizante, no una medición directa de RPM ni una relación necesariamente lineal entre velocidad y porcentaje.</p>
+<h4 id="534-asignación-de-motores-y-lógica-de-conducción">5.3.4 Asignación de motores y lógica de conducción</h4>
+<p>El firmware identifica los motores mediante estos índices internos:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de id del firmware" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">ID del firmware</th>
+<th scope="col">Motor</th>
+<th scope="col" style="text-align: right;">GPIO IN1</th>
+<th scope="col" style="text-align: right;">GPIO IN2</th>
+<th scope="col" style="text-align: right;">GPIO PWM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>M1 – delantero izquierdo</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>M2 – delantero derecho</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>M3 – trasero izquierdo</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>M4 – trasero derecho</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>En conducción diferencial, M1 y M3 forman el lado izquierdo; M2 y M4 forman el lado derecho. La lógica programada es:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de orden" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Orden</th>
+<th scope="col">Lado izquierdo (M1 y M3)</th>
+<th scope="col">Lado derecho (M2 y M4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adelante</td>
+<td>Adelante</td>
+<td>Adelante</td>
+</tr>
+<tr>
+<td>Reversa</td>
+<td>Reversa</td>
+<td>Reversa</td>
+</tr>
+<tr>
+<td>Giro izquierda sobre el eje</td>
+<td>Reversa</td>
+<td>Adelante</td>
+</tr>
+<tr>
+<td>Giro derecha sobre el eje</td>
+<td>Adelante</td>
+<td>Reversa</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>Detenidos</td>
+<td>Detenidos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esta tabla representa los sentidos eléctricos programados. La dirección física real debe comprobarse con las ruedas levantadas; la orientación mecánica puede hacer que uno o más motores requieran invertir su polaridad o su lógica.</p>
+<h4 id="535-rutas-http-utilizadas-por-la-interfaz">5.3.5 Rutas HTTP utilizadas por la interfaz</h4>
+<p>El servidor utiliza estas rutas HTTP GET en la red local:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de ruta" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ruta</th>
+<th scope="col">Parámetros</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Ninguno</td>
+<td>Entrega la página web de control</td>
+</tr>
+<tr>
+<td><code>/drive</code></td>
+<td><code>dir</code>, <code>speed</code></td>
+<td>Orden de conducción general</td>
+</tr>
+<tr>
+<td><code>/cmd</code></td>
+<td><code>id</code>, <code>dir</code>, <code>speed</code></td>
+<td>Control individual de un motor</td>
+</tr>
+<tr>
+<td><code>/stop</code></td>
+<td><code>id</code></td>
+<td>Detiene un motor específico</td>
+</tr>
+<tr>
+<td><code>/stopall</code></td>
+<td>Ninguno</td>
+<td>Detiene los cuatro motores</td>
+</tr>
+</tbody>
+</table></div>
+<p>Valores aceptados por las rutas:</p>
+<ul>
+<li>En <code>/drive</code>, <code>dir=1</code> significa adelante, <code>dir=-1</code> reversa, <code>dir=2</code> giro a la izquierda y <code>dir=3</code> giro a la derecha.</li>
+<li>En <code>/cmd</code>, <code>id=0</code> corresponde a M1, <code>id=1</code> a M2, <code>id=2</code> a M3 e <code>id=3</code> a M4. <code>dir=1</code> y <code>dir=-1</code> seleccionan los dos sentidos eléctricos.</li>
+<li><code>speed</code> es el valor PWM recibido, limitado por el firmware al intervalo 0–179.</li>
+<li>Las rutas responden con HTTP 200 cuando la orden se acepta y HTTP 400 cuando faltan parámetros o estos son inválidos.</li>
+</ul>
+<p>Estas rutas están pensadas para la interfaz de prueba y no constituyen una API autenticada para uso público.</p>
+<h4 id="536-parámetros-pwm-y-compatibilidad-del-core-arduino-esp32">5.3.6 Parámetros PWM y compatibilidad del core Arduino-ESP32</h4>
+<div class="table-wrap" role="region" aria-label="Tabla de parámetro" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parámetro</th>
+<th scope="col" style="text-align: right;">Configuración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frecuencia PWM</td>
+<td style="text-align: right;">18.000 Hz</td>
+</tr>
+<tr>
+<td>Resolución</td>
+<td style="text-align: right;">8 bits</td>
+</tr>
+<tr>
+<td>Rango teórico</td>
+<td style="text-align: right;">0–255</td>
+</tr>
+<tr>
+<td>Límite de firmware</td>
+<td style="text-align: right;">179</td>
+</tr>
+<tr>
+<td>Límite aproximado de la interfaz</td>
+<td style="text-align: right;">70 %</td>
+</tr>
+<tr>
+<td>Frecuencia de refresco de órdenes desde el navegador</td>
+<td style="text-align: right;">200 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>El sketch contiene una selección condicional para las API LEDC de Arduino-ESP32 2.x y 3.x: en 2.x configura canales PWM y asocia cada pin; en 3.x asocia directamente el pin a la frecuencia y resolución. Los cuatro motores usan canales PWM internos diferenciados.</p>
+<h4 id="537-watchdog-y-comportamiento-ante-fallos">5.3.7 Watchdog y comportamiento ante fallos</h4>
+<p>El firmware implementa varias medidas de parada:</p>
+<ul>
+<li><strong>Watchdog por motor:</strong> cada motor activo guarda el instante de su último comando. Si pasan más de <strong>700 ms</strong> sin recibir una nueva orden para ese motor, el firmware lo detiene.</li>
+<li><strong>Órdenes periódicas:</strong> la página web vuelve a enviar la orden de movimiento cada 200 ms mientras se mantiene pulsado el control. Si esas órdenes dejan de llegar, el watchdog termina deteniendo el motor.</li>
+<li><strong>Pérdida de Wi-Fi:</strong> si la placa detecta que se ha desconectado de la red, detiene los cuatro motores e intenta reconectarse cada 10 segundos.</li>
+<li><strong>Cambio de modo o parada manual:</strong> la interfaz envía <code>/stopall</code> al cambiar entre conducción e individual, y al utilizar la parada total.</li>
+<li><strong>Salida de la página:</strong> el navegador intenta enviar una parada al evento <code>pagehide</code>; esta notificación no está garantizada por todos los navegadores, por lo que el watchdog de 700 ms es la protección de respaldo.</li>
+</ul>
+<p>La parada por watchdog se ejecuta en el programa principal de la ESP32. No sustituye un interruptor físico de emergencia ni garantiza una detención mecánica inmediata ante cualquier fallo eléctrico.</p>
+<h4 id="538-seguridad-de-red-y-limitaciones-de-la-prueba">5.3.8 Seguridad de red y limitaciones de la prueba</h4>
+<ul>
+<li>Utiliza esta interfaz únicamente en una red Wi-Fi local y de confianza.</li>
+<li>El firmware de prueba no implementa autenticación, usuario/contraseña web, HTTPS ni protección contra solicitudes de otros dispositivos de la red. Cualquier equipo con acceso a la dirección IP puede intentar enviar órdenes.</li>
+<li>No expongas estos endpoints a Internet, no configures redirección de puertos y no uses una red pública para controlar los motores.</li>
+<li>Los comandos usan HTTP GET y no están diseñados como un protocolo de control seguro frente a redes hostiles.</li>
+<li>El watchdog y el límite PWM son protecciones de software auxiliares. Mantén supervisión directa, un interruptor general accesible y la protección eléctrica adecuada.</li>
+<li>Este sketch es un <strong>firmware de prueba independiente</strong>. No implica que el control Wi-Fi ya esté integrado con las animaciones de ojos, el sistema de audio V5.4, el sensor táctil TTP223 ni el firmware definitivo de COZMITO.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="6-modelo-3d-fusion">
+<h2 id="6-modelo-3d-fusion"><span>06</span>Modelo 3D (Fusion)</h2>
+<p>Medidas aproximadas tomadas del modelo actual:</p>
+<div class="table-wrap" role="region" aria-label="Tabla de elemento" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Elemento</th>
+<th scope="col" style="text-align: right;">Dimensiones (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chasis</td>
+<td style="text-align: right;">60 × 90,5 × 65</td>
+</tr>
+<tr>
+<td>PCB de prototipo</td>
+<td style="text-align: right;">50 × 70</td>
+</tr>
+<tr>
+<td>Pantalla ST7789V2 (PCB)</td>
+<td style="text-align: right;">47,7 × 31; área activa 37,9 × 30</td>
+</tr>
+<tr>
+<td>Módulo TB6612FNG</td>
+<td style="text-align: right;">20,5 × 20,5 × 3,2</td>
+</tr>
+<tr>
+<td>MAX98357A</td>
+<td style="text-align: right;">18 × 19,4 × 18,1</td>
+</tr>
+<tr>
+<td>Parlante</td>
+<td style="text-align: right;">30 × 20 × 6,8</td>
+</tr>
+<tr>
+<td>Batería 2S1P</td>
+<td style="text-align: right;">37,5 × 72 × 18,8</td>
+</tr>
+<tr>
+<td>Ruedas</td>
+<td style="text-align: right;">Ø 43 × 18</td>
+</tr>
+<tr>
+<td>Distancia entre ejes</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table></div>
+<p>La HW-678 se representa con un DevKitC-1 N16 como referencia dimensional; las medidas se revisaron contra la placa real.</p>
+<h3 id="verificaciones-mecánicas-pendientes">Verificaciones mecánicas pendientes</h3>
+
+<p><strong>Alturas y holguras</strong></p>
+<ul>
+<li>Holgura entre la base de la PCB (Z ≈ 29,2 mm) y la parte superior de los motores (Z ≈ 27,2 mm): unos 2 mm, insuficientes para pines y soldaduras de los drivers.</li>
+<li>Holgura vertical entre MAX98357A, parlante y batería inferior a 1 mm; posible solape entre amplificador y parlante.</li>
+</ul>
+<p><strong>Audio y componentes internos</strong></p>
+<ul>
+<li>El parlante está plano bajo la batería, sin canal hacia la rejilla lateral.</li>
+<li>Ubicar DC-DC, BMS, interruptor, conector de carga y fusibles; hay unos 15 mm libres sobre la batería.</li>
+<li>Mantener la zona de antena Wi-Fi del ESP32 libre de la batería y otros elementos que puedan afectarla.</li>
+</ul>
+<p><strong>Ruedas y motores</strong></p>
+<ul>
+<li>Posible contacto de ~0,7 mm entre cada rueda y su caja reductora.</li>
+<li>Tren de ruedas desplazado unos 3,3 mm hacia atrás respecto al chasis.</li>
+<li>Caja reductora del motor 4 unos 1,5 mm más baja que las otras tres.</li>
+</ul>
+<p><strong>Carcasa y revisión general</strong></p>
+<ul>
+<li>Ajustar la ventana del visor al área activa para no mostrar pines ni el borde de la PCB.</li>
+<li>Incorporar cortes para reductores, acceso USB y soportes internos de PCB, motores y batería.</li>
+<li>Ejecutar un análisis completo de interferencias en Fusion.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="7-orden-recomendado-de-montaje">
+<h2 id="7-orden-recomendado-de-montaje"><span>07</span>Orden recomendado de montaje</h2>
+<div class="assembly-progress" hidden>
+  <label for="progreso-montaje"><span role="status"></span></label>
+  <progress id="progreso-montaje" value="0"></progress>
+  <small class="assembly-storage-message" hidden>Tu navegador no permite guardar el progreso. Las marcas se perderán al recargar.</small>
+</div>
+<ol class="assembly-list">
+<li data-step="placa">Comprobar la HW-678, su esquema y la disponibilidad de los GPIO.</li>
+<li data-step="bateria">Confirmar celdas, BMS, cargador y arquitectura de protección del pack 2S. No energizar hasta validar polaridades y conexiones.</li>
+<li data-step="regulador">Preparar la rama regulada de 5 V; ajustar el LM2596 a 5,00 V y comprobarlo con carga.</li>
+<li data-step="corriente">Confirmar la corriente de los motores y la compatibilidad con los TB6612FNG antes de conectarlos.</li>
+<li data-step="motores">Instalar los dos drivers y probar los cuatro motores individualmente, con ruedas levantadas.</li>
+<li data-step="pantalla">Comprobar la pantalla TFT ST7789V2, incluido BLK y reset.</li>
+<li data-step="audio">Instalar y probar el MAX98357A y el parlante.</li>
+<li data-step="sensor">Conectar OUT del TTP223 a GPIO 41, instalarlo y probar la detección táctil.</li>
+<li data-step="firmware">Integrar el firmware de control, las expresiones y los sonidos sincronizados.</li>
+<li data-step="wifi">Integrar la interfaz web y el control inalámbrico.</li>
+<li data-step="pruebas">Realizar pruebas progresivas de autonomía, temperatura, corriente y funcionamiento mecánico.</li>
+</ol>
+</section>
+<section class="chapter" aria-labelledby="8-estado-del-proyecto">
+<h2 id="8-estado-del-proyecto"><span>08</span>Estado del proyecto</h2>
+<p>En desarrollo: modelado 3D en Fusion y montaje de hardware.</p>
+<h3 id="componentes-definidos">Componentes definidos</h3>
+
+<ul>
+<li>HW-678 ESP32-S3-N16R8 V0.0.</li>
+<li>Pantalla TFT ST7789V2 de 1,69 pulgadas.</li>
+<li>Cuatro motores GA12-N20 de 12 V y 500 RPM, según especificación del vendedor.</li>
+<li>Cuatro ruedas de 43 mm.</li>
+<li>Dos módulos TB6612FNG (compatibilidad de corriente pendiente de verificar).</li>
+<li>Amplificador MAX98357A y parlante previsto de 4 Ω / 3 W (parlante por confirmar).</li>
+<li>Pack 2S1P de 3000 mAh y BMS 2S marcado 20 A (capacidad real pendiente de verificar).</li>
+<li>LM2596 ajustable, salida prevista a 5 V.</li>
+<li>Sensor táctil TTP223; OUT asignado a GPIO 41 (confirmar que esté expuesto en la revisión física de la HW-678).</li>
+<li>Asignación oficial de GPIO, sin cambios desde V0.2.</li>
+<li>Modelo 3D en Fusion con los componentes principales importados.</li>
+</ul>
+<h3 id="tareas-pendientes">Tareas pendientes</h3>
+
+<p><strong>Alimentación y electrónica</strong></p>
+<ul>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Confirmar modelo, pinout, corriente admisible y balanceo del BMS 2S.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Confirmar las especificaciones de las celdas y su corriente de descarga admisible.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Confirmar el cargador CC/CV de 8,4 V adecuado para el pack.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Ajustar el LM2596 a 5,00 V y comprobar su capacidad térmica bajo carga.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Confirmar el método de alimentación de 5 V permitido por la HW-678.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Medir o conseguir la corriente de bloqueo de los GA12-N20 y validar los TB6612FNG.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Calcular los amperajes definitivos de F1, F2 y F3; comprar e instalar portafusibles y fusibles compatibles.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Comprar e instalar los condensadores necesarios, comprobando los que ya incorporan los módulos.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Verificar interruptor, conector de carga, cables, conectores y aislamiento.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Verificar físicamente todas las conexiones y medir corrientes durante las pruebas.</li>
+</ul>
+<p><strong>Modelo 3D</strong></p>
+<ul>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Incorporar DC-DC, BMS, interruptor, fusibles y conectores al modelo.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Resolver las <a href="#verificaciones-mecánicas-pendientes">verificaciones mecánicas</a>.</li>
+</ul>
+<p><strong>Sensor táctil y firmware</strong></p>
+<ul>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Confirmar en el esquema y la placa HW-678 V0.0 que GPIO 41 esté expuesto; conectar y probar el TTP223 en ese pin.</li>
+<li class="task task-complete"><span class="task-box" aria-label="Completada" role="img"></span>Integrar la detección táctil con expresiones y sonidos: toque corto, doble toque y pulsación larga en <code>COZMITO_MAIN_V0.5.ino</code>.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Validar físicamente los tres gestos con el TTP223 instalado detrás de la carcasa.</li>
+<li class="task"><span class="task-box" aria-label="Pendiente" role="img"></span>Completar firmware, interfaz web y funciones previstas.</li>
+</ul>
+<p>La integración de tres gestos corresponde a la V0.5. La <a href="#512-control-táctil-con-ttp223">validación física de la V0.6</a> abarca los cinco gestos de la tabla actual.</p>
+</section>
+<section class="chapter" aria-labelledby="9-historial-de-revisiones">
+<h2 id="9-historial-de-revisiones"><span>09</span>Historial de revisiones</h2>
+
+<div class="table-wrap" role="region" aria-label="Tabla de versión" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Versión</th>
+<th scope="col">Cambios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.2</td>
+<td>Asignación oficial de GPIO y pantalla TFT 1,8" ST7735S.</td>
+</tr>
+<tr>
+<td>V0.3</td>
+<td>Cambio a TFT 1,69" ST7789V2 (240 × 280), documentación de BLK, dimensiones del modelo 3D y verificaciones mecánicas. GPIO sin cambios.</td>
+</tr>
+<tr>
+<td>V0.4</td>
+<td>Pack 2S1P de 3000 mAh; guía de condensadores y fusibles. Amperajes de fusibles pendientes.</td>
+</tr>
+<tr>
+<td>V0.5</td>
+<td>Incorporación del TTP223; conexión OUT y ubicación previstas. GPIO pendiente.</td>
+</tr>
+<tr>
+<td>V0.6</td>
+<td>Corrección de formato, orden de montaje del TTP223 y documentación de SD del MAX98357A a 3,3 V.</td>
+</tr>
+<tr>
+<td>V0.7</td>
+<td>Reestructuración del README con índice y secciones agrupadas por tema.</td>
+</tr>
+<tr>
+<td>V0.8</td>
+<td>Revisión técnica: límites de corriente del TB6612FNG, validación de corriente de motores, precauciones de alimentación y fusibles, STBY, SD_MODE y distribución física de motores. No se cambian los GPIO ni se inventan valores eléctricos pendientes.</td>
+</tr>
+<tr>
+<td>V0.9</td>
+<td>Revisión del encabezado y del historial del documento. La descripción del audio aún permanecía resumida.</td>
+</tr>
+<tr>
+<td>V1.0</td>
+<td>Revisión técnica integral de la documentación de audio según el firmware COZMITO AUDIO V5.4: conexiones, formato I2S, arquitectura de síntesis, descripción individual de los 24 efectos, comandos de prueba, ajuste de timbres, límites de volumen e integración futura con expresiones y movimientos.</td>
+</tr>
+<tr>
+<td>V1.1</td>
+<td>Documentación técnica ampliada del sistema de motores según COZMITO_TB6612FNG.ino V2.0: cableado de ambos TB6612FNG, asignación de los cuatro motores, alimentación y límites de corriente, control PWM, interfaz web, rutas HTTP, conducción diferencial, watchdog, reconexión Wi-Fi y seguridad de red.</td>
+</tr>
+<tr>
+<td>V1.2</td>
+<td>Asignación de GPIO 41 para OUT del TTP223, actualización de la tabla de GPIO reservados y de las tareas de montaje y verificación. Se documenta que GPIO 41 comparte función alternativa JTAG MTDI.</td>
+</tr>
+<tr>
+<td>V1.3</td>
+<td>Mejora visual de los ojos con iris y pupilas animadas, 24 perfiles faciales sincronizados con los sonidos y control TTP223: saludo, risa y alternancia dormir/despertar.</td>
+</tr>
+<tr>
+<td>V1.3</td>
+<td>Documentación de la integración del TTP223 con tres gestos (toque corto, doble toque y pulsación larga) y de las 24 expresiones faciales sincronizadas con los 24 sonidos del firmware principal. Se mantiene el color azul de los ojos y la asignación de GPIO.</td>
+</tr>
+<tr>
+<td>V1.4</td>
+<td>Ampliación del control táctil: toque corto, doble toque, triple toque, pulsación larga para dormir/despertar y pulsación de seguridad de 3 s o más para detener los cuatro motores. Se documentan tiempos, prioridades, mensajes del Monitor Serie y límites de seguridad. Firmware principal actualizado a V0.6.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Documento de referencia:</strong> COZMITO V1.4.</p>
+<p>La asignación oficial de GPIO se mantiene fija. Cualquier modificación futura deberá aprobarse expresamente y documentarse como una nueva revisión del proyecto.</p>
+</section>
+      </article>
+      <footer class="footer"><span>Documentación de Cozmito V1.4</span><a href="#inicio">Volver al inicio</a></footer>
+    </main>
+  </div>
+
+  <dialog class="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><h2 id="search-title">Buscar en la documentación</h2><button class="search-close" type="button" aria-label="Cerrar búsqueda">×</button></div>
+    <label class="sr-only" for="search-input">Término de búsqueda</label>
+    <input id="search-input" type="search" placeholder="Ej. ST7789V2, fusibles o GPIO 38" autocomplete="off" autofocus>
+    <p class="search-status" role="status"></p>
+    <ul class="search-results"></ul>
+  </dialog>
+</body>
+</html>
