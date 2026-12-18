@@ -1,0 +1,556 @@
+.revision-list {
+  display: grid;
+  gap: 0.65rem;
+  container-type: inline-size;
+}
+.revision-list + .revision-list {
+  margin-top: 0.65rem;
+}
+.revision {
+  border: 1px solid #304158;
+  border-radius: 0.85rem;
+  background: #111f30;
+}
+.revision:hover {
+  border-color: #506983;
+}
+.revision[open] {
+  border-color: #3e898e;
+  background: #0d1928;
+}
+.revision summary {
+  display: grid;
+  grid-template-columns: 3.2rem 5rem 1fr 1rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  list-style: none;
+  border-radius: inherit;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.revision summary::-webkit-details-marker {
+  display: none;
+}
+.revision summary::after {
+  content: "";
+  justify-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+.revision[open] summary::after {
+  border-color: var(--accent);
+  transform: translateY(2px) rotate(225deg);
+}
+.revision-number {
+  font: 700 1rem var(--mono);
+}
+.revision-tag {
+  justify-self: start;
+  border: 1px solid #385782;
+  background: #1b3352;
+  color: #b3d4ff;
+  padding: 0.16rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.revision-tag-web {
+  background: #103739;
+  border-color: #256461;
+  color: var(--accent);
+}
+.revision-title {
+  font-weight: 600;
+}
+.revision-body {
+  margin: 0 1.2rem;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.revision-body :is(ul, p), .revision-body li:last-child {
+  margin-block: 0;
+}
+.revision-body li + li {
+  margin-top: 0.6rem;
+}
+@container (max-width: 34rem) {
+  .revision summary {
+    grid-template-columns: auto 1fr 1rem;
+    gap: 0.5rem 0.8rem;
+    padding: 0.9rem 1rem;
+  }
+  .revision-title {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .revision-body {
+    margin-inline: 1rem;
+  }
+}
+@media print {
+  .revision, .revision[open], .revision-tag {
+    background: white;
+    color: black;
+    break-inside: avoid;
+  }
+  .revision summary::after {
+    display: none;
+  }
+}
+
+.access,
+.cad-controls,
+.summary,
+.player,
+.releases > div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.access {
+  margin-top: 1.3rem;
+  gap: 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.access a {
+  text-decoration: none;
+}
+.access a:hover {
+  text-decoration: underline;
+}
+.access .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #09202d;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.55rem;
+  font-weight: 700;
+}
+.visor canvas {
+  width: 92%;
+  max-height: 100%;
+  filter: drop-shadow(0 0 5px #408de680);
+  display: block;
+}
+.tool {
+  font-size: 0.92rem;
+}
+.tool :is(select, input, button),
+.progress-grid a {
+  padding: 0.55rem 0.8rem;
+  background: #142337;
+  color: var(--text);
+  border: 1px solid #31455d;
+  border-radius: 0.55rem;
+  font: inherit;
+  line-height: 1.35;
+  min-width: 0;
+  max-width: 100%;
+}
+.tool :is(button, select) {
+  cursor: pointer;
+}
+.tool button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.tool :is(button:hover:not(:disabled), button[aria-pressed="true"]),
+.progress-grid a:hover {
+  color: var(--accent);
+  border-color: #49b6b3;
+  background: #15363e;
+}
+.tool small,
+.chapter p.hint,
+.cad-caption {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.saved-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.9rem 0 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+[data-save-status]::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin: 0 0.5rem 0.06rem 0;
+  background: var(--accent);
+}
+[data-save-status].save-error::before {
+  background: #f39539;
+}
+.saved-data summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.saved-data details[open] {
+  width: 100%;
+}
+.saved-data details > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 0.6rem;
+}
+.saved-data details small:not(:empty) {
+  display: block;
+  margin-top: 0.5rem;
+}
+@media print {
+  .saved-data, [data-save-status] { display: none; }
+}
+.tool label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cad,
+.sound,
+.pinout,
+.releases {
+  border: 1px solid #2c455a;
+  border-radius: 1rem;
+  background: #0d1725;
+  overflow: hidden;
+}
+.cad {
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, #23485e80, transparent 70%),
+    radial-gradient(#51758d50 0.9px, transparent 1.2px) 50% 50% / 20px 20px,
+    #0b1624;
+  height: clamp(20rem, 43vw, 32rem);
+  min-height: 0;
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 75% 20% 3%;
+  background: radial-gradient(ellipse, #010510a8, transparent 67%);
+  z-index: -1;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url(recursos/conjunto.png) center / contain no-repeat;
+}
+.ready canvas {
+  background: none !important;
+  cursor: grab;
+  touch-action: none;
+}
+.ready canvas:active {
+  cursor: grabbing;
+}
+.stage canvas:focus-visible {
+  outline-offset: -3px;
+}
+.cad-tag,
+#loading {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  color: #91aabf;
+  font: 0.8rem var(--mono);
+  pointer-events: none;
+  background: #0a1927db;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.35rem;
+}
+.cad-tag b {
+  color: var(--accent);
+}
+#loading {
+  top: auto;
+  bottom: 1rem;
+}
+.camera {
+  display: grid;
+  position: absolute;
+  right: 0.88rem;
+  bottom: 1rem;
+  gap: 0.4rem;
+}
+.camera button {
+  padding: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.32rem;
+  background: #0f2032e6;
+}
+.cad-controls {
+  padding: 1rem 1rem 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.cad-controls label {
+  margin-right: auto;
+  min-width: 0;
+}
+.cad-controls select {
+  width: 13rem;
+}
+.cad-caption {
+  padding: 0.25rem 1rem 1rem;
+}
+.cad.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border-radius: 0;
+  overflow: auto;
+}
+.expanded .stage {
+  flex: 1;
+  min-height: 14rem;
+}
+.cad-open {
+  overflow: hidden;
+}
+.static :is(.camera, .cad-controls) {
+  display: none;
+}
+.gallery,
+.progress-grid,
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.65rem;
+}
+.gallery button {
+  padding: 0 0 0.75rem;
+  background: radial-gradient(ellipse at 50% 40%, #203a50, #0e1a2a);
+  font-weight: 600;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.37;
+  object-fit: contain;
+}
+.sound {
+  padding: 1rem;
+}
+.player {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.player .visor {
+  width: 7.5rem;
+  height: 4rem;
+  flex-shrink: 0;
+}
+.player strong {
+  flex: 1;
+  min-width: 6rem;
+}
+.tracks {
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.3rem, 1fr));
+}
+.tracks button {
+  text-align: left;
+  padding: 0.75rem 0.55rem;
+}
+.tracks span {
+  font: 0.8rem var(--mono);
+  color: var(--accent);
+  margin-right: 0.2rem;
+}
+.tracks button::after {
+  content: "▶";
+  float: right;
+  font-size: 0.73rem;
+  color: var(--accent);
+  margin-top: 0.14rem;
+}
+.tracks button[aria-pressed="true"]::after {
+  content: "♫";
+}
+.pinout {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+.stock input {
+  width: 6rem;
+  padding: 0.48rem;
+}
+.stock td {
+  padding: 0.5rem 0.7rem;
+}
+.stock td:first-child {
+  font-weight: 600;
+}
+.stock td.done,
+.progress-grid span {
+  color: var(--accent);
+}
+.stock table {
+  min-width: 27rem;
+}
+@media (max-width: 36rem) {
+  .stock table {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+  .stock :is(th, td) {
+    padding: 0.45rem 0.25rem;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .stock input[type="number"] {
+    width: 3.5rem;
+    padding: 0.4rem 0.25rem;
+  }
+}
+.summary,
+.releases > div {
+  justify-content: space-between;
+}
+.summary {
+  margin: 0.8rem 0 1rem;
+}
+.summary output {
+  color: var(--accent);
+}
+.progress-grid {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+.progress-grid a {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+.progress-grid progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 0.7rem;
+}
+.chapter .task input {
+  position: absolute;
+  left: -1.4rem;
+  top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.chapter .task:has(input:checked) {
+  color: #8db4bd;
+}
+.releases {
+  padding: 0.3rem 1rem;
+}
+.releases > div {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.releases > div strong {
+  flex: 1;
+  min-width: 10rem;
+}
+.releases > div a + a {
+  margin-left: 0.4rem;
+}
+@media (max-width: 42rem) {
+  .access {
+    gap: 0.85rem;
+    font-size: 0.85rem;
+  }
+  .cad-controls {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .cad-controls label {
+    width: 100%;
+  }
+  .cad-controls select {
+    flex: 1;
+  }
+  .cad-controls button {
+    flex: auto;
+    padding: 0.6rem 0.45rem;
+  }
+  .camera {
+    display: flex;
+    bottom: 0.6rem;
+    right: 0.6rem;
+  }
+  .camera button {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+  .gallery,
+  .tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .tracks button {
+    font-size: 0.84rem;
+  }
+  .tracks button::after {
+    display: none;
+  }
+  .player .visor {
+    width: 6rem;
+    height: 3.5rem;
+  }
+  .tool.sound {
+    padding: 0.65rem;
+  }
+  .cad-tag {
+    top: 0.6rem;
+    left: 0.6rem;
+  }
+  .releases > div a + a {
+    margin-left: 0;
+  }
+}
+@media print {
+  .tool button,
+  .access,
+  .camera,
+  .cad-controls,
+  .cad-caption,
+  .sound {
+    display: none;
+  }
+  .stage {
+    height: 17rem;
+  }
+}
+@media (min-width: 38rem) and (max-width: 48rem) {
+  .top-label,
+  kbd {
+    display: none;
+  }
+  .cad-controls label {
+    width: 100%;
+  }
+  .cad-controls select {
+    flex: 1;
+  }
+}
