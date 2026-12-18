@@ -1,0 +1,54 @@
+COZMITO · GUÍA DE USO
+
+Abrir la página
+Extrae la carpeta completa antes de abrir index.html. Conserva junto a ella
+las hojas de estilo, los scripts y la carpeta recursos. La página funciona
+sin servidor para la lectura, el inventario, el taller y el visor 3D.
+
+Mi taller
+El botón Taller de la barra superior abre las herramientas. En pantallas
+pequeñas puedes cambiar de herramienta con el selector de la parte superior.
+El avance general cuenta las tareas del proyecto y los pasos de montaje.
+El inventario registra cantidades y calcula cuántas unidades faltan.
+Selecciona el nombre de un componente para abrir su ficha. En la guía puedes
+marcar el paso actual o cambiar de paso sin modificar lo que ya completaste.
+
+Datos y copias
+Usa siempre el mismo navegador y la misma dirección para retomar tus datos.
+Antes de cambiar de carpeta, equipo o dirección, entra en Inventario,
+abre Copias de seguridad y elige Descargar copia. En la página nueva,
+usa Restaurar copia. Las fotos del álbum, el tema y el punto de lectura se guardan
+en cada navegador. Conserva las fotografías originales aparte.
+
+Sincronización opcional entre el PC y el celular
+1. Conecta ambos equipos a la misma red privada de confianza. Necesitas
+   Node.js en el PC. Abre una terminal en la carpeta que contiene index.html.
+2. Ejecuta node sincronizar.cjs --red
+3. Abre la dirección de 127.0.0.1 que aparece en la consola en el PC y la
+   dirección de la red local del PC en el celular. Si venías de otra dirección,
+   restaura la copia en el PC antes de vincular.
+4. En Taller > Sincronizar dispositivos, introduce el código de la terminal
+   primero en el PC. Espera el aviso de sincronización activa y repite en
+   el celular. Si las copias difieren, revisa cuál quieres conservar.
+5. Mantén las páginas abiertas mientras compartes cambios. Para terminar,
+   desvincula los dispositivos y pulsa Ctrl+C en la terminal.
+
+La conexión local usa HTTP sin cifrar. Evita redes públicas. El servicio
+guarda una copia temporal en memoria y crea otro código al reiniciar.
+El acceso a los archivos estáticos de la web está abierto en la red local
+mientras se ejecuta con --red. El código de sesión se exige para los datos.
+Para usar el servidor en un solo PC, ejecuta node sincronizar.cjs sin --red.
+
+Laboratorio
+El simulador y la revisión de pines no cambian el firmware ni mueven el robot.
+El comparador usa un índice de funciones de las revisiones incluidas.
+Puedes seleccionar dos archivos .ino para hacer una comparación local.
+Las descargas de GitHub requieren acceso al repositorio correspondiente.
+
+Versiones
+Para registrar una actualización en index.html, añade una tarjeta de revisión
+en el capítulo 09 dentro de la lista que corresponda. Puedes duplicar una
+tarjeta del mismo grupo, quitar el id de la copia y editar la versión, el
+título y el texto. Mantén la etiqueta Web o Proyecto y una versión numérica
+como V1.10. Al cargar la página se eligen las versiones más altas y se
+actualizan los enlaces. Los números del firmware se gestionan aparte.

@@ -8,36 +8,54 @@ function updateVersions() {
   for (const card of revisions) {
     const type = card.querySelector(".revision-tag")?.textContent.trim();
     const version = card.querySelector(".revision-number")?.textContent.trim();
-    if (!Object.hasOwn(groups, type) || !/^v?\d+(?:\.\d+)*$/i.test(version)) continue;
+    if (!Object.hasOwn(groups, type) || !/^v?\d+(?:\.\d+)*$/i.test(version))
+      continue;
     const number = version.replace(/^v/i, "");
-    if (!card.id || document.getElementById(card.id) !== card) {
-      card.id = (type === "Web" ? "web-v" : "revision-v") + number.replaceAll(".", "-");
-    }
-    groups[type].push({card, number, label:"V" + number});
+    const expected =
+      (type === "Web" ? "web-v" : "revision-v") + number.replaceAll(".", "-");
+    if (!card.id || /^(?:web|revision)-v[\d-]+$/.test(card.id))
+      card.id = expected;
+    groups[type].push({ card, number, label: "V" + number });
   }
   for (const [type, notes] of Object.entries(groups)) {
-    notes.sort((a,b) => b.number.localeCompare(a.number,"es",{numeric:true}));
+    notes.sort((a, b) =>
+      b.number.localeCompare(a.number, "es", { numeric: true }),
+    );
     const current = notes[0];
     if (!current) continue;
-    for (const el of document.querySelectorAll('[data-version="' + type + '"]')) {
+    for (const el of document.querySelectorAll(
+      '[data-version="' + type + '"]',
+    )) {
       el.textContent = current.label;
       if (el.matches("a")) {
         el.href = "#" + current.card.id;
-        el.setAttribute("aria-label", type + " " + current.label + ", nota de actualización");
+        el.setAttribute(
+          "aria-label",
+          type + " " + current.label + ", nota de actualización",
+        );
       }
     }
-    if(type === "Web") document.title = "Cozmito · Documentación web " + current.label;
+    if (type === "Web")
+      document.title = "Cozmito · Documentación web " + current.label;
   }
-  for (const link of document.querySelectorAll('.index a[href="#historial-proyecto"]')) {
+  for (const link of document.querySelectorAll(
+    '.index a[href="#historial-proyecto"]',
+  )) {
     const item = link.parentElement;
-    item.parentElement.querySelectorAll('a[href^="#web-"]').forEach(a => a.parentElement.remove());
+    item.parentElement
+      .querySelectorAll('a[href^="#web-"]')
+      .forEach((a) => a.parentElement.remove());
     for (const note of groups.Web) {
       const row = item.cloneNode(true);
       row.firstElementChild.textContent = "Web " + note.label;
       row.firstElementChild.href = "#" + note.card.id;
       item.before(row);
     }
-    if (groups.Proyecto.length) link.textContent = "Proyecto " + groups.Proyecto[0].label;
+    if (groups.Proyecto.length) {
+      link.textContent = "Proyecto " + groups.Proyecto[0].label;
+      link.href = "#" + groups.Proyecto[0].card.id;
+      link.dataset.list = "historial-proyecto";
+    }
   }
 }
 updateVersions();
@@ -57,7 +75,7 @@ function selectHeading(id) {
   selectedId = id;
   const chapterId = heading.closest(".chapter").getAttribute("aria-labelledby");
   for (const link of indexLinks) {
-    if (link.getAttribute("href") === `#${id}`) {
+    if (link.getAttribute("href") === `#${id}` || link.dataset.list === id) {
       link.setAttribute("aria-current", "location");
     } else {
       link.removeAttribute("aria-current");
@@ -108,7 +126,7 @@ revealRevision(location.hash);
 window.addEventListener("hashchange", () => revealRevision(location.hash));
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
-  if (link && link.hash === location.hash) revealRevision(link.hash);
+  if (link) revealRevision(link.hash);
 });
 
 // Incluir todos los cambios al imprimir y restaurar la selección al terminar.
@@ -146,10 +164,17 @@ function normalize(text) {
 const searchIndex = headings
   .filter((heading) => !heading.matches(".revision, .revision-list"))
   .map((heading) => {
-    const title = heading.textContent.trim().replace(/^\d{2}(?=[\p{L}])/u, "");
+    const title = heading.textContent
+      .trim()
+      .replace(/^\d{2}\s*(?=[\p{L}])/u, "")
+      .replace(/\s+/g, " ");
     const blocks = [];
     let next = heading.nextElementSibling;
     while (next && !next.matches("h3, h4, .revision-list")) {
+      if (next.matches(".shortcuts, template")) {
+        next = next.nextElementSibling;
+        continue;
+      }
       const elements = next.matches(".table-wrap")
         ? [...next.querySelectorAll("tr")]
         : [next];
@@ -173,6 +198,16 @@ for (const card of revisions) {
     },
   );
   searchIndex.push({ id: card.id, title, name: normalize(title), blocks });
+}
+for (const tab of document.querySelectorAll("#tool-body > [data-page]")) {
+  const title = tab.dataset.title;
+  searchIndex.push({
+    id: "taller",
+    tool: tab.dataset.page,
+    title,
+    name: normalize(title),
+    blocks: [{ text: "Mi taller", normalized: "mi taller" }],
+  });
 }
 
 function showResults() {
@@ -205,7 +240,7 @@ function showResults() {
       const excerpt = block?.text.slice(start, start + 130) ?? "";
       const snippet = `${start ? "…" : ""}${excerpt}${block && start + 130 < block.text.length ? "…" : ""}`;
       const rank =
-        (entry.name.includes(query) ? 2 : 0) +
+        (entry.name === query ? 5 : entry.name.includes(query) ? 2 : 0) +
         (block?.normalized.includes(query) ? 1 : 0);
       return [{ ...entry, snippet, rank }];
     })
@@ -215,17 +250,21 @@ function showResults() {
     matches.length === 0
       ? "No se encontraron coincidencias."
       : matches.length === 1
-        ? "1 sección encontrada."
-        : `${matches.length} secciones encontradas.`;
+        ? "1 resultado."
+        : `${matches.length} resultados.`;
 
   for (const match of matches) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = `#${match.id}`;
     link.textContent = match.title;
-    if (match.snippet) {
+    if (match.tool) {
+      link.dataset.open = match.tool;
+      link.setAttribute("aria-haspopup", "dialog");
+    }
+    if (match.snippet || match.tool) {
       const snippet = document.createElement("span");
-      snippet.textContent = match.snippet;
+      snippet.textContent = match.tool ? "Mi taller" : match.snippet;
       link.append(snippet);
     }
     item.append(link);
@@ -249,7 +288,10 @@ if (typeof dialog.showModal === "function") {
   searchInput.addEventListener("input", showResults);
   searchInput.addEventListener("keydown", (event) => {
     const firstResult = results.querySelector("a");
-    if (event.key === "ArrowDown" && firstResult) {
+    if (event.key === "Enter" && firstResult && !event.isComposing) {
+      event.preventDefault();
+      firstResult.click();
+    } else if (event.key === "ArrowDown" && firstResult) {
       event.preventDefault();
       firstResult.focus();
     }
@@ -261,6 +303,13 @@ if (typeof dialog.showModal === "function") {
     event.preventDefault();
     dialog.close();
     mobileIndex.open = false;
+    // Al cancelar la búsqueda se conserva la vista anterior. Al elegir un
+    // resultado, despejar solo las vistas que ocultarían el destino.
+    document.querySelector("#foto[open]")?.close();
+    document.querySelector('.cad.expanded [data-action="expand"]')?.click();
+    // El controlador de data-open en taller.js recibe este mismo clic.
+    if (link.dataset.open) return;
+    document.querySelector("#workshop[open]")?.close();
     const id = decodeURIComponent(link.hash.slice(1));
     const heading = document.getElementById(id);
     revealRevision(link.hash);

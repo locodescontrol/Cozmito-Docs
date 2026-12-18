@@ -20,7 +20,7 @@
 }
 .revision summary {
   display: grid;
-  grid-template-columns: 3.2rem 5rem 1fr 1rem;
+  grid-template-columns: minmax(3.9rem, max-content) 5rem 1fr 1rem;
   align-items: center;
   gap: 0.85rem;
   padding: 1rem 1.2rem;

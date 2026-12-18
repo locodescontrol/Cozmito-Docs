@@ -5,8 +5,9 @@
   const status = panel.querySelector("#loading");
   const label = panel.querySelector("#part-name");
   const spread = panel.querySelector("#separacion");
-  let requestedPart = null, isolate;
-  window.showCAD = id => {
+  let requestedPart = null,
+    isolate;
+  window.showCAD = (id) => {
     requestedPart = id;
     if (isolate) isolate(String(id));
     location.hash = "visor-3d";
@@ -194,22 +195,32 @@
     }
     // Ejes del ensamblaje STEP, con Z vertical y la pantalla hacia -Y.
     const offsets = [
-      [68,-22,-40], [64,26,37], [0,-50,10], [65,-5,2],
-      [0,0,-58], [0,0,-12], [-47,25,61], [0,10,40],
-      [0,0,-23], [-65,0,1], [0,0,0], [0,-84,10], [0,0,105],
+      [94, -32, -51],
+      [64, 26, 37],
+      [0, -64, 43],
+      [72, 5, 6],
+      [0, 0, -63],
+      [0, 0, -24],
+      [-85, 17, 46],
+      [0, 10, 40],
+      [-20, 0, -23],
+      [-75, 0, 7],
+      [0, 0, 0],
+      [0, -117, 16],
+      [0, 0, 105],
     ];
-    const wheels = pieces[5].children.map(m => {
+    const wheels = pieces[5].children.map((m) => {
       const position = m.geometry.attributes.position;
-      return {position, initial:position.array.slice(), mesh:m};
+      return { position, initial: position.array.slice(), mesh: m };
     });
     function show(id, cut = false, gap = 0) {
       select.value = id;
       inside = cut;
       spread.value = Math.round(gap * 100);
       panel.querySelector("#porcentaje-cad").textContent = spread.value + "%";
-      for (const {position, initial, mesh} of wheels) {
-        for (let i=0; i<initial.length; i+=3)
-          position.array[i] = initial[i] + Math.sign(initial[i])*gap*60;
+      for (const { position, initial, mesh } of wheels) {
+        for (let i = 0; i < initial.length; i += 3)
+          position.array[i] = initial[i] + Math.sign(initial[i]) * gap * 60;
         position.needsUpdate = true;
         mesh.geometry.computeBoundingBox();
         mesh.geometry.computeBoundingSphere();
@@ -221,16 +232,28 @@
         if (p.visible) box.expandByObject(p);
       });
       box.getCenter(center);
-      size = id === "all" ? 149 + gap * 182 : box.getSize(new T.Vector3()).length() * 1.12;
-      label.textContent = gap ? "Vista explosionada" : inside ? "Interior" : select.selectedOptions[0].text;
+      size =
+        id === "all"
+          ? 149 + gap * 182
+          : box.getSize(new T.Vector3()).length() * 1.12;
+      label.textContent = gap
+        ? "Vista explosionada"
+        : inside
+          ? "Interior"
+          : select.selectedOptions[0].text;
       action("open").textContent =
         inside || id !== "all" ? "Ver conjunto" : "Ver interior";
       action("open").setAttribute("aria-pressed", String(inside));
       scale = 1;
       request();
     }
-    isolate = show;
-    spread.oninput = () => show("all", false, Number(spread.value)/100);
+    isolate = (id) => {
+      spin(false);
+      angle = id === "1" ? 1.95 : 0.62;
+      elevation = ["0", "3", "4", "6", "8", "9"].includes(id) ? 1.05 : 0.38;
+      show(id);
+    };
+    spread.oninput = () => show("all", false, Number(spread.value) / 100);
     applyView = (view) => {
       angle = view[2];
       elevation = view[3];
@@ -263,7 +286,11 @@
     action("expand").onclick = () =>
       expand(!panel.classList.contains("expanded"));
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && panel.classList.contains("expanded"))
+      if (
+        event.key === "Escape" &&
+        panel.classList.contains("expanded") &&
+        !document.querySelector("dialog[open]")
+      )
         expand(false);
     });
     const keys = {
@@ -364,7 +391,7 @@
     panel.classList.add("ready");
     resize();
     applyView(preset);
-    if (requestedPart !== null) show(String(requestedPart));
+    if (requestedPart !== null) isolate(String(requestedPart));
     document.dispatchEvent(
       new CustomEvent("cozmito-screen", { detail: { canvas, paint } }),
     );

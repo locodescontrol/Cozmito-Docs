@@ -111,22 +111,41 @@
   // La misma estructura sirve para el guardado local y las copias descargables.
   const storageKey = "cozmito.datos.v1";
   const emptyBook = () => ({
-    notes: {}, favorites: [], tests: [], log: [], pins: {}, activity: ""
+    tests: [],
+    log: [],
+    pins: {},
+    activity: "",
   });
   let book = emptyBook();
   let savedAt = "";
   function validBook(b) {
     const text = (s, max = 4000) => typeof s === "string" && s.length <= max;
-    const dict = x => x && typeof x === "object" && !Array.isArray(x);
-    const records = rows => Array.isArray(rows) && rows.every(r =>
-      dict(r) && text(r.text) && text(r.date, 32) && Number.isFinite(Date.parse(r.date)));
-    return dict(b) && text(b.activity, 200) &&
-      dict(b.notes) && Object.values(b.notes).every(s => text(s)) &&
-      Array.isArray(b.favorites) && b.favorites.every(s => text(s, 180)) &&
-      dict(b.pins) && Object.values(b.pins).every(s => text(s, 2) && /^\d+$/.test(s)) &&
-      records(b.tests) && b.tests.every(r => Number.isInteger(r.part) && !!stock.items[r.part] &&
-        ["Funciona", "Con fallo", "Pendiente"].includes(r.state) && text(r.version,100)) &&
-      records(b.log) && b.log.every(r => text(r.kind, 40) && text(r.photo, 120));
+    const dict = (x) => x && typeof x === "object" && !Array.isArray(x);
+    const records = (rows) =>
+      Array.isArray(rows) &&
+      rows.every(
+        (r) =>
+          dict(r) &&
+          text(r.text) &&
+          text(r.date, 32) &&
+          Number.isFinite(Date.parse(r.date)),
+      );
+    return (
+      dict(b) &&
+      text(b.activity, 200) &&
+      dict(b.pins) &&
+      Object.values(b.pins).every((s) => text(s, 2) && /^\d+$/.test(s)) &&
+      records(b.tests) &&
+      b.tests.every(
+        (r) =>
+          Number.isInteger(r.part) &&
+          !!stock.items[r.part] &&
+          ["Funciona", "Con fallo", "Pendiente"].includes(r.state) &&
+          text(r.version, 100),
+      ) &&
+      records(b.log) &&
+      b.log.every((r) => text(r.kind, 40) && text(r.photo, 120))
+    );
   }
   function notify(data) {
     savedAt = data.savedAt;
@@ -222,7 +241,11 @@
   }
 
   function showSaved(data) {
-    const time = new Date(data.savedAt).toLocaleString("es-CL");
+    const time = new Date(data.savedAt).toLocaleString("es-CL", {
+      dateStyle: "short",
+      timeStyle: "short",
+      hour12: false,
+    });
     status("Guardado en este navegador · " + time);
   }
 
@@ -293,14 +316,16 @@
       const date = new Date(data.savedAt).toLocaleString("es-CL");
       if (
         !confirm(
-          "¿Reemplazar el inventario, las tareas, el montaje y el cuaderno actuales con la copia del " +
+          "¿Reemplazar el inventario, las tareas, el montaje y los registros actuales con la copia del " +
             date +
             "?",
         )
       )
         return;
       apply(data);
-      result.textContent = save("Copia restaurada") ? "Copia restaurada." : "Restaurada solo en esta pestaña.";
+      result.textContent = save("Copia restaurada")
+        ? "Copia restaurada."
+        : "Restaurada solo en esta pestaña.";
     };
   }
 
@@ -495,7 +520,7 @@
       timer = setTimeout(rotate, 4000 + 3000 * Math.random());
     }
     rotate();
-    document.addEventListener("cozmito-mood", ({detail}) => {
+    document.addEventListener("cozmito-mood", ({ detail }) => {
       clearTimeout(timer);
       id = detail;
       set(id);
@@ -560,9 +585,20 @@
   const assembly = setupAssemblyChecklist();
   setupSaving();
   window.cozmito = {
-    stock, tasks, assembly, snapshot, valid, apply, save, face,
-    get book() { return book; },
-    get savedAt() { return savedAt; },
+    stock,
+    tasks,
+    assembly,
+    snapshot,
+    valid,
+    apply,
+    save,
+    face,
+    get book() {
+      return book;
+    },
+    get savedAt() {
+      return savedAt;
+    },
   };
   expressions();
 })();

@@ -15,19 +15,20 @@
         }
       } catch {}
     </script>
-    <title>Cozmito · Documentación web V1.8</title>
-    <link rel="stylesheet" href="estilos.css?v=1.8.0" />
-    <link rel="stylesheet" href="interactivo.css?v=1.8.0" />
-    <link rel="stylesheet" href="pagina.css?v=1.8.0" />
-    <link rel="stylesheet" href="taller.css?v=1.8.0" />
-    <script src="pagina.js?v=1.8.0" defer></script>
-    <script src="documentacion.js?v=1.8.0" defer></script>
-    <script src="visor.js?v=1.8.0" defer></script>
+    <title>Cozmito · Documentación web V1.8.1</title>
+    <link rel="stylesheet" href="estilos.css?v=1.8.1" />
+    <link rel="stylesheet" href="interactivo.css?v=1.8.1" />
+    <link rel="stylesheet" href="pagina.css?v=1.8.1" />
+    <link rel="stylesheet" href="taller.css?v=1.8.1" />
+    <script src="pagina.js?v=1.8.1" defer></script>
+    <script src="documentacion.js?v=1.8.1" defer></script>
+    <script src="visor.js?v=1.8.1" defer></script>
     <script src="recursos/perfiles.js" defer></script>
-    <script src="herramientas.js?v=1.8.0" defer></script>
-    <script src="taller.js?v=1.8.0" defer></script>
-    <script src="laboratorio.js?v=1.8.0" defer></script>
-    <script src="enlace.js?v=1.8.0" defer></script>
+    <script src="herramientas.js?v=1.8.1" defer></script>
+    <script src="taller.js?v=1.8.1" defer></script>
+    <script src="recursos/versiones.js?v=1.8.1" defer></script>
+    <script src="laboratorio.js?v=1.8.1" defer></script>
+    <script src="enlace.js?v=1.8.1" defer></script>
   </head>
   <body id="inicio">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -53,9 +54,9 @@
         </button>
         <a
           class="header-version" data-version="Web"
-          href="#web-v1-8"
-          aria-label="Web V1.8, nota de actualización"
-          >V1.8</a
+          href="#web-v1-8-1"
+          aria-label="Web V1.8.1, nota de actualización"
+          >V1.8.1</a
         >
       </div>
     </header>
@@ -371,6 +372,7 @@
                 ><span aria-hidden="true">09</span>Historial de revisiones</a
               >
               <ul>
+                <li class="nav-subsection"><a href="#web-v1-8-1">Web V1.8.1</a></li>
                 <li class="nav-subsection"><a href="#web-v1-8">Web V1.8</a></li>
                 <li class="nav-subsection"><a href="#web-v1-7">Web V1.7</a></li>
                 <li class="nav-subsection"><a href="#web-v1-6">Web V1.6</a></li>
@@ -695,6 +697,7 @@
                   ><span aria-hidden="true">09</span>Historial de revisiones</a
                 >
                 <ul>
+                  <li class="nav-subsection"><a href="#web-v1-8-1">Web V1.8.1</a></li>
                   <li class="nav-subsection"><a href="#web-v1-8">Web V1.8</a></li>
                 <li class="nav-subsection"><a href="#web-v1-7">Web V1.7</a></li>
                   <li class="nav-subsection"><a href="#web-v1-6">Web V1.6</a></li>
@@ -719,7 +722,7 @@
             <dl class="hero-meta">
               <div>
                 <dt>Web</dt>
-                <dd><a data-version="Web" href="#web-v1-8">V1.8</a></dd>
+                <dd><a data-version="Web" href="#web-v1-8-1">V1.8.1</a></dd>
               </div>
               <div>
                 <dt>Proyecto</dt>
@@ -757,7 +760,7 @@
         <section id="taller" class="work tool" aria-labelledby="work-title">
           <div class="work-head"><h2 id="work-title">Mi taller</h2>
             <a id="resume" hidden></a>
-            <button class="solid" data-open="montaje">Abrir herramientas <span aria-hidden="true">↗</span></button>
+            <button class="solid" data-open="montaje">Herramientas <span aria-hidden="true">↗</span></button>
           </div>
           <div class="work-body">
             <a class="gauge" href="#progreso"><b id="ratio"></b><span>Avance general<small>Tareas y montaje</small></span></a>
@@ -769,7 +772,7 @@
             <button data-open="montaje"><small>Pasos de montaje</small><b id="assembled"></b></button>
             <button data-open="pruebas"><small>Pruebas con fallo</small><b id="issues"></b></button>
           </div>
-          <div class="work-links"><small id="activity"></small><button data-open="cuaderno">Notas y favoritos</button><button data-open="bitacora">Bitácora</button><button data-open="pdf">Exportar PDF</button></div>
+          <div class="work-links"><small id="activity"></small><button data-open="bitacora">Bitácora</button><button data-open="pdf">Exportar PDF</button></div>
         </section>
         <nav class="quick-nav" aria-label="Accesos directos">
           <a class="quick-card" href="#2-hardware"
@@ -896,7 +899,7 @@
                 <small data-save-status role="status"></small>
                 <details>
                   <summary>Copias de seguridad</summary>
-                  <small>La copia incluye inventario, tareas, montaje, notas, favoritos, bitácora, pruebas y GPIO. Las fotos se conservan aparte en este navegador. Descárgala antes de borrar los datos del navegador o de cambiar de dispositivo o dirección.</small>
+                  <small>La copia incluye inventario, tareas, montaje, bitácora, pruebas y GPIO. Las fotos se conservan aparte en este navegador. Descárgala antes de borrar los datos del navegador o de cambiar de dispositivo o dirección.</small>
                   <div>
                     <button type="button" data-export>Descargar copia</button>
                     <button type="button" data-import>Restaurar copia</button>
@@ -4251,9 +4254,9 @@
             <div class="tool actions shortcuts"><button data-open="bitacora">Bitácora</button><button data-open="pruebas">Registro de pruebas</button><button data-open="sync">Sincronizar dispositivos</button></div>
             <div class="tool progress-grid"></div>
             <h3 id="firmware">Firmware</h3>
-            <div class="tool actions shortcuts"><button data-open="versiones">Comparar versiones</button><button data-open="serie">Monitor serie USB</button></div>
+            <div class="tool actions shortcuts"><button data-open="versiones">Comparar versiones</button></div>
             <div class="tool releases">
-              <p>La web <a data-version="Web" href="#web-v1-8">V1.8</a> documenta el proyecto Cozmito <a data-version="Proyecto" href="#revision-v1-4">V1.4</a>. Cada programa tiene su propia numeración.</p>
+              <p>La web <a data-version="Web" href="#web-v1-8-1">V1.8.1</a> documenta el proyecto Cozmito <a data-version="Proyecto" href="#revision-v1-4">V1.4</a>. Cada programa tiene su propia numeración.</p>
               <div><strong>Principal · V0.6</strong><a href="#512-control-táctil-con-ttp223">Gestos y reacciones</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_MAIN.ino">Ver .ino en GitHub ↗</a></div>
               <div><strong>Audio · V5.4</strong><a href="#52-audio">Biblioteca de audio</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_MAX98357A.ino">Ver .ino en GitHub ↗</a></div>
               <div><strong>Prueba de motores</strong><a href="#53-control-inalámbrico">Control inalámbrico</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_TB6612FNG.ino">Ver .ino en GitHub ↗</a></div>
@@ -4414,6 +4417,19 @@
             </h2>
 
             <div class="revision-list">
+              <details class="revision" id="web-v1-8-1">
+                <summary>
+                  <span class="revision-number">V1.8.1</span>
+                  <span class="revision-tag revision-tag-web">Web</span>
+                  <span class="revision-title">Búsqueda desde el Taller, la galería y el visor 3D</span>
+                </summary>
+                <div class="revision-body">
+                  <ul>
+                    <li>Busca por nombre cualquiera de las diez herramientas de <a href="#taller">Mi taller</a> y pulsa Intro para abrir el primer resultado.</li>
+                    <li>Al elegir una sección con Ctrl + K, la página cierra la ventana anterior para dejar visible el contenido.</li>
+                  </ul>
+                </div>
+              </details>
               <details class="revision" id="web-v1-8">
                 <summary>
                   <span class="revision-number">V1.8</span>
@@ -4424,8 +4440,8 @@
                   <ul>
                     <li><a href="#taller">Panel de control</a> con el siguiente paso, actividad reciente y reacciones de Cozmito.</li>
                     <li>Fichas de componentes, guía de montaje y <a href="#visor-3d">vista explosionada</a>.</li>
-                    <li>Pruebas, diagnóstico, simulador, revisión de GPIO, monitor serie y comparación de firmware.</li>
-                    <li>Bitácora, notas, favoritos, punto de lectura, exportación a PDF y sincronización local opcional.</li>
+                    <li>Pruebas, diagnóstico, simulador, revisión de GPIO y comparación de firmware.</li>
+                    <li>Bitácora, punto de lectura, exportación a PDF y sincronización local opcional.</li>
                   </ul>
                 </div>
               </details>
@@ -4678,7 +4694,7 @@
           </section>
         </article>
         <footer class="footer">
-          <span>Cozmito · Web <a data-version="Web" href="#web-v1-8">V1.8</a> · Proyecto <a data-version="Proyecto" href="#revision-v1-4">V1.4</a></span
+          <span>Cozmito · Web <a data-version="Web" href="#web-v1-8-1">V1.8.1</a> · Proyecto <a data-version="Proyecto" href="#revision-v1-4">V1.4</a></span
           ><a href="#inicio">Volver al inicio</a>
         </footer>
       </main>
@@ -4749,7 +4765,7 @@
           <section data-page="diagnostico" data-title="Diagnóstico">
             <label>¿Qué ocurre?<select id="symptom"></select></label>
             <div class="advice"><strong id="cause"></strong><p id="diagnosis"></p><a id="diagnosis-link">Consultar la guía</a></div>
-            <div class="actions"><button id="diagnosis-test">Registrar resultado</button><button data-open="gpio">Revisar GPIO</button><button data-open="serie">Monitor serie</button></div>
+            <div class="actions"><button id="diagnosis-test">Registrar resultado</button><button data-open="gpio">Revisar GPIO</button></div>
           </section>
           <section data-page="bitacora" data-title="Bitácora del proyecto">
             <form id="log-form">
@@ -4759,12 +4775,6 @@
               <div class="actions"><button class="solid">Guardar entrada</button><a href="#montaje-galeria">Añadir fotos al álbum</a></div>
             </form>
             <h3>Actividad por fecha</h3><div id="log-history" class="entries"></div>
-          </section>
-          <section data-page="cuaderno" data-title="Notas y favoritos">
-            <label>Sección<select id="note-topic"></select></label>
-            <div class="actions"><button id="bookmark"></button><a id="go-topic">Ir a la sección</a></div>
-            <label>Nota personal<textarea rows="5" id="note" maxlength="4000" placeholder="Escribe aquí. Se guarda al escribir."></textarea></label>
-            <h3>Secciones guardadas</h3><div id="noted" class="entries"></div>
           </section>
           <section data-page="simulador" data-title="Simulador de reacciones">
             <div class="sim-scene"><div id="sim-model"></div></div>
@@ -4778,13 +4788,6 @@
             <div id="pin-alert" class="advice" role="status"></div>
             <div class="actions"><button id="pins-default">Restaurar asignación</button><a href="#45-gpio-reservados-y-precauciones">Ver reservas</a></div>
             <div id="signal-list" class="entries"></div>
-          </section>
-          <section data-page="serie" data-title="Monitor serie USB">
-            <small>Solo lectura. Cierra otros monitores que usen el puerto antes de conectar la placa.</small>
-            <label>Baudios<select id="speed"><option>115200</option><option>9600</option><option>57600</option><option>230400</option></select></label>
-            <div class="actions"><button class="solid" id="serial-start">Conectar USB</button><button id="serial-end" disabled>Desconectar</button><button id="serial-clear">Limpiar</button></div>
-            <small id="serial-status" role="status"></small>
-            <pre id="terminal" tabindex="0" aria-label="Mensajes del puerto serie"></pre>
           </section>
           <section data-page="versiones" data-title="Comparar firmware">
             <div class="pair"><label>Versión inicial<select id="from-version"></select></label><label>Versión final<select id="to-version"></select></label></div>
@@ -4802,7 +4805,7 @@
             <button class="solid" id="print-doc">Imprimir o guardar PDF</button>
           </section>
           <section data-page="sync" data-title="Sincronizar dispositivos">
-            <p>Comparte el inventario, el montaje, las tareas y el cuaderno entre dos dispositivos. Las fotografías y los mensajes USB se quedan en cada navegador.</p>
+            <p>Comparte el inventario, el montaje, las tareas, la bitácora, las pruebas y la distribución de GPIO. Las fotografías se quedan en cada navegador.</p>
             <div class="advice"><strong>En tu red local</strong><p>En el PC, abre la carpeta de la web y ejecuta <code>node sincronizar.cjs --red</code> con Node.js. Abre las direcciones de la consola en ambos equipos y escribe el mismo código de sesión.</p>
             <small>Usa una red privada de confianza. El servicio usa HTTP local y se detiene con Ctrl+C. Si tus datos están en otra dirección, descarga una copia en Inventario y restáurala aquí antes de compartir.</small></div>
             <form id="link-form"><label>Código de sesión<input id="pair-key" type="password" required autocomplete="off" maxlength="64"></label>

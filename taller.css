@@ -1,0 +1,806 @@
+/* El taller comparte la paleta y la escala tipográfica de la documentación. */
+:root {
+  --wash: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  --inset: color-mix(in srgb, var(--panel) 48%, var(--page));
+  --warn: #ffc284;
+}
+[data-theme="claro"] {
+  --warn: #92440a;
+}
+#work-open,
+.work-head,
+.work-links,
+.actions,
+.step-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+#work-open {
+  cursor: pointer;
+  justify-content: center;
+  gap: 0.46rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  padding: 0.45rem 0.4rem;
+  font-size: 0.9rem;
+}
+#work-open:hover,
+.work-links button:hover {
+  color: var(--accent);
+}
+#work-open svg {
+  color: var(--accent);
+}
+.hero-meta a,
+.footer a[data-version] {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+.hero-meta a:hover,
+.footer a[data-version]:hover {
+  border-bottom-style: solid;
+}
+#taller {
+  margin: 1.15rem 0;
+  padding: 1.1rem clamp(1rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 1rem;
+}
+.work-head h2,
+#tool-body h2 {
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 0;
+}
+.work-head h2 {
+  margin-right: auto;
+}
+#resume {
+  max-width: 45%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+#resume:hover {
+  text-decoration: underline;
+}
+.work-body {
+  display: grid;
+  grid-template-columns: minmax(12.5rem, auto) 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  margin: 1rem 0;
+}
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gauge small,
+#tool-body small {
+  display: block;
+  font-weight: 400;
+}
+#ratio {
+  flex: none;
+  width: 4.7rem;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--panel) 85%, transparent 87%),
+    conic-gradient(var(--accent) var(--arc, 0%), var(--line) 0);
+  font: 600 1.1rem var(--mono);
+}
+.next-work {
+  background: var(--wash);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1.05rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.7rem;
+}
+.next-work strong {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  grid-column: 1;
+}
+.next-work small {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+#taller button,
+#workshop button,
+.shortcuts button,
+.stock td button,
+.part-link button {
+  font:
+    500 0.88rem/1.4 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: var(--accent);
+  background: transparent;
+  padding: 0.45rem 0.58rem;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+#taller button:hover,
+#workshop button:hover:not(:disabled),
+.shortcuts button:hover:not(:disabled) {
+  background: var(--wash);
+  color: var(--accent);
+}
+#taller .solid,
+#workshop .solid {
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 600;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.6rem;
+}
+#taller .solid:hover,
+#workshop .solid:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--panel);
+}
+#taller #next-link {
+  grid-area: 1/2/3/3;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.45rem 0.1rem;
+}
+#taller #next-link:hover,
+.stock td button:hover,
+.part-link button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.work-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+#taller .work-stats > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  text-decoration: none;
+  line-height: 1.35;
+  color: var(--text);
+  font-weight: 400;
+  padding: 0.28rem clamp(0.5rem, 1.25vw, 1rem);
+  text-align: left;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+}
+#taller .work-stats > :first-child {
+  padding-left: 0;
+}
+#taller .work-stats > :last-child {
+  border: 0;
+  padding-right: 0;
+}
+.work-stats b {
+  font: 600 1.02rem var(--mono);
+  white-space: nowrap;
+}
+#taller .work-stats > *:hover {
+  background: transparent;
+}
+#taller .work-stats > *:hover :is(b, small) {
+  color: var(--accent);
+}
+.work-links {
+  margin-top: 0.65rem;
+  gap: 0.35rem;
+}
+.work-links small {
+  margin-right: auto;
+  font-size: 0.82rem;
+}
+#taller .work-links button {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.55rem;
+}
+.shortcuts {
+  gap: 0.65rem 1.35rem;
+  margin: 0.4rem 0 0.9rem;
+}
+html .tool.shortcuts button,
+html .tool.stock td button,
+html .part-link button {
+  color: var(--accent);
+  font-weight: 500;
+  background: transparent;
+  padding: 0.3rem 0;
+  border: 0;
+  text-align: left;
+}
+.shortcuts button::after {
+  content: " ↗";
+  font-size: 0.83rem;
+  opacity: 0.8;
+}
+html .tool.shortcuts button:hover:not(:disabled),
+html .stock td button:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.tool label.explode {
+  padding: 0.55rem 1rem;
+  gap: 0.85rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+.tool .explode input[type="range"] {
+  accent-color: var(--accent);
+  max-width: 18rem;
+  flex: 1;
+  padding: 0;
+  cursor: pointer;
+}
+.explode output {
+  font: 0.88rem var(--mono);
+  color: var(--accent);
+}
+.static .explode {
+  display: none;
+}
+body:has(#workshop[open]) {
+  overflow: hidden;
+}
+#workshop {
+  margin: auto;
+  width: min(63rem, calc(100% - 2rem));
+  height: min(45rem, 92dvh);
+  max-width: 100%;
+  max-height: 100dvh;
+  color: var(--text);
+  background: var(--panel);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 2rem 6rem #02081080;
+  overflow: hidden;
+}
+#workshop[open] {
+  display: flex;
+  flex-direction: column;
+}
+#workshop::backdrop {
+  background: #030b19ad;
+  backdrop-filter: blur(4px);
+}
+#workshop .work-head {
+  flex: none;
+  padding: 0.7rem 1rem 0.7rem 1.45rem;
+  border-bottom: 1px solid var(--line);
+}
+#workshop .work-head strong {
+  font-size: 1.05rem;
+}
+#workshop .work-head small {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+#workshop #dismiss {
+  padding: 0.4rem 0.65rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.work-layout {
+  display: grid;
+  grid-template-columns: 15.3rem minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+#tools-nav,
+#tool-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#tools-nav {
+  padding: 0.5rem 0.8rem 1.2rem;
+  background: var(--inset);
+  border-right: 1px solid var(--line);
+}
+#tools-nav small {
+  display: block;
+  margin: 1rem 0.68rem 0.45rem;
+  font-size: 0.71rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#workshop #tools-nav button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.58rem;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.59rem 0.62rem;
+  font-size: 0.855rem;
+  font-weight: 500;
+}
+#tools-nav svg {
+  flex: none;
+}
+#workshop #tools-nav button:is([aria-pressed="true"], :hover) {
+  color: var(--accent);
+  background: var(--wash);
+}
+#tool-picker {
+  display: none;
+}
+#tool-body {
+  padding: clamp(1rem, 3vw, 2.1rem);
+  overflow-wrap: anywhere;
+}
+#tool-body h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.15rem;
+  outline: none;
+}
+#tool-body h3 {
+  margin: 1.55rem 0 0.7rem;
+  font-size: 1.02rem;
+}
+#tool-body p {
+  line-height: 1.6;
+  margin: 0.5rem 0 0.9rem;
+}
+#tool-body label {
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--muted);
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.85rem 0;
+}
+#tool-body .check-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  cursor: pointer;
+  width: fit-content;
+}
+#workshop :is(select, textarea, input:not([type="checkbox"])) {
+  box-sizing: border-box;
+  color: var(--text);
+  font:
+    400 0.94rem/1.45 "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  padding: 0.64rem 0.75rem;
+  min-width: 0;
+  width: 100%;
+  border-radius: 0.6rem;
+}
+#workshop :is(select, textarea, input):focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+#tool-body textarea {
+  resize: vertical;
+  min-height: 5.3rem;
+}
+#tool-body input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+}
+#workshop button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#tool-body .actions {
+  margin: 1rem 0;
+  gap: 0.65rem;
+}
+#tool-body a {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+#tool-body a:hover {
+  text-decoration: underline;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.pair + label {
+  margin-top: 0.2rem !important;
+}
+.step-heading {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.step-heading progress {
+  height: 0.55rem;
+  width: min(12rem, 45%);
+  accent-color: var(--accent);
+}
+.step-view {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 35% minmax(0, 1fr);
+  border-radius: 0.8rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, var(--wash), var(--inset));
+  padding: 1rem;
+  gap: 1rem;
+}
+.step-view img {
+  width: 100%;
+  max-height: 10rem;
+  object-fit: contain;
+}
+.step-view strong {
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+#tool-body .step-view p {
+  margin: 0.4rem 0;
+  color: var(--muted);
+}
+.entries > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.entries > div > div {
+  min-width: 0;
+}
+.entries strong {
+  font-weight: 550;
+  font-size: 0.94rem;
+}
+.entries small {
+  white-space: pre-line;
+}
+.entries img {
+  margin-top: 0.5rem;
+  display: block;
+  max-width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+#workshop .entries button {
+  flex: none;
+}
+#workshop .entries button[data-outcome="Con fallo"],
+#workshop .warning {
+  color: var(--warn);
+}
+#workshop .entries button[data-outcome="Pendiente"] {
+  color: var(--muted);
+}
+#workshop #signal-list select {
+  width: 7.25rem;
+  flex: none;
+}
+#workshop .entries select.invalid-pin {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.advice {
+  border-radius: 0.65rem;
+  padding: 1rem 1.15rem;
+  background: var(--wash);
+  margin: 1rem 0;
+}
+#pin-alert {
+  white-space: pre-line;
+}
+#pin-alert small {
+  margin-top: 0.55rem;
+}
+#coz-reaction {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--panel);
+  padding: 0.55rem 1rem 0.55rem 0.6rem;
+  box-shadow: 0 0.9rem 2rem #01091840;
+  font-size: 0.9rem;
+}
+#coz-reaction .visor {
+  width: 4.5rem;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+}
+.sim-scene {
+  height: 15rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--wash), var(--inset));
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+#sim-model .robot {
+  margin: 0;
+}
+#sim-model .robot-head {
+  animation: none;
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sim-model[data-motion="nod"] .robot-head {
+    animation: nod 0.7s ease-in-out 3;
+  }
+  #sim-model[data-motion="look"] .robot-head {
+    animation: look 2.6s ease-in-out;
+  }
+  #sim-model[data-motion="go"] {
+    animation: advance 2.8s ease-in-out;
+  }
+  #sim-model[data-motion="dance"] {
+    animation: dance 0.65s ease-in-out 4;
+  }
+}
+@keyframes nod {
+  50% {
+    transform: translateY(0.55rem) rotateX(23deg);
+  }
+}
+@keyframes look {
+  25% {
+    transform: translateX(-0.8rem) rotate(-9deg);
+  }
+  75% {
+    transform: translateX(0.8rem) rotate(9deg);
+  }
+}
+@keyframes advance {
+  50% {
+    transform: translateY(0.1rem) scale(1.14);
+  }
+}
+@keyframes dance {
+  25% {
+    transform: translate(-0.65rem, -0.5rem) rotate(-7deg);
+  }
+  75% {
+    transform: translate(0.65rem, -0.5rem) rotate(7deg);
+  }
+}
+@media (max-width: 65rem) {
+  #taller .work-stats > * {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .next-work {
+    display: block;
+  }
+  .next-work strong,
+  .next-work small {
+    display: block;
+  }
+}
+@media (max-width: 49rem) {
+  #work-open span {
+    display: none;
+  }
+  #workshop {
+    width: calc(100% - 1.1rem);
+    height: 95dvh;
+    border-radius: 1rem;
+  }
+  .work-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #tools-nav {
+    display: none;
+  }
+  #workshop #tool-picker {
+    display: block;
+    margin: 0.85rem 1rem 0;
+    width: calc(100% - 2rem);
+    color: var(--accent);
+  }
+  #workshop .work-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.05rem 0.5rem;
+    padding: 0.6rem 1rem;
+  }
+  #workshop .work-head small {
+    grid-area: 2/1;
+    margin: 0;
+    font-size: 0.76rem;
+  }
+  #workshop #dismiss {
+    grid-area: 1/2/3/3;
+  }
+  #tool-body h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  #tool-body .actions {
+    gap: 0.55rem;
+  }
+  .work-body {
+    gap: 1rem;
+  }
+  .work-links small {
+    width: 100%;
+  }
+  #workshop :is(select, textarea, input:not([type="checkbox"])) {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 38rem) {
+  .work-body,
+  .step-view,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .step-view img {
+    max-height: 8rem;
+  }
+  #tool-body .pair label {
+    margin: 0.45rem 0;
+  }
+  #taller .work-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0;
+  }
+  #taller .work-stats > :nth-child(odd) {
+    padding-left: 0;
+  }
+  #taller .work-stats > :nth-child(even) {
+    border: 0;
+  }
+  #resume {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+  .next-work {
+    margin-top: 0.45rem;
+  }
+  .tool label.explode {
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+  #coz-reaction {
+    bottom: 0.7rem;
+    right: 0.7rem;
+  }
+  #work-open {
+    width: 2.4rem;
+    padding: 0;
+    flex: none;
+  }
+}
+@media (max-width: 24rem) {
+  .topbar-inner {
+    width: calc(100% - 1.2rem);
+  }
+  .topbar .brand {
+    gap: 0.32rem;
+    font-size: 0.88rem;
+  }
+  .topbar .brand-icon {
+    display: none;
+  }
+}
+@media print {
+  #taller,
+  .skip-print,
+  .shortcuts,
+  #coz-reaction,
+  #workshop,
+  .explode,
+  .gallery,
+  .album,
+  .cad-controls {
+    display: none !important;
+  }
+  .chapter,
+  .table-wrap,
+  pre {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .chapter {
+    break-before: page;
+    border: 0;
+    padding: 0;
+  }
+  .stock td button,
+  .part-link button {
+    display: inline !important;
+    color: black !important;
+  }
+  .chapter :is(.stock, .progress-grid, .assembly-list, .releases) * {
+    color: black !important;
+    background: white !important;
+  }
+  .stock .pending-only,
+  .cad .stage canvas,
+  .cad-tag,
+  #loading,
+  .stage:before {
+    display: none !important;
+  }
+  .cad .stage {
+    display: block;
+    background: none;
+  }
+  .cad .stage:after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: url(recursos/conjunto.png) center / contain no-repeat;
+    print-color-adjust: exact;
+  }
+  .chapter tr,
+  .chapter .assembly-list li {
+    break-inside: avoid;
+  }
+  .chapter .stock input[type="number"] {
+    max-width: 95%;
+    padding: 0.2rem;
+    border: 0;
+  }
+  .chapter table {
+    min-width: 0 !important;
+    font-size: 9pt;
+    table-layout: fixed;
+  }
+  .chapter td,
+  .chapter th {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
