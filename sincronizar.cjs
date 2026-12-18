@@ -23,6 +23,7 @@ const types = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
   ".wav": "audio/wav",
   ".txt": "text/plain",
 };
@@ -75,7 +76,7 @@ async function handler(req, res) {
   }
   const file = url === "/" ? "index.html" : url.slice(1);
   if (
-    !/^(?:index\.html|(?:documentacion|pagina|visor|herramientas|taller|laboratorio|enlace)\.js|(?:estilos|interactivo|pagina|taller)\.css|recursos\/(?:(?:fusion|sonidos)\/)?[\w.-]+\.(?:png|wav|js|txt))$/.test(
+    !/^(?:index\.html|(?:documentacion|pagina|visor|herramientas|taller|laboratorio|enlace)\.js|(?:estilos|interactivo|pagina|taller)\.css|recursos\/(?:(?:fusion|sonidos)\/)?[\w.-]+\.(?:png|wav|js|txt|svg))$/.test(
       file,
     )
   )

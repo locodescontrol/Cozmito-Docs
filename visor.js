@@ -7,9 +7,13 @@
   const spread = panel.querySelector("#separacion");
   let requestedPart = null,
     isolate;
-  window.showCAD = (id) => {
+  window.showCAD = (id, title) => {
     requestedPart = id;
     if (isolate) isolate(String(id));
+    else if (id === "all") {
+      preset = views[0];
+      preview("conjunto", "Conjunto");
+    } else preview("pieza-" + id, title);
     location.hash = "visor-3d";
     document.getElementById("visor-3d").scrollIntoView();
   };
@@ -24,6 +28,12 @@
   let preset = views[0],
     applyView,
     resize;
+  function preview(image, title) {
+    canvas.style.backgroundImage = "url(recursos/" + image + ".png)";
+    label.textContent = title;
+    canvas.setAttribute("aria-label", "Vista de Cozmito · " + title);
+  }
+  const canvasInstructions = canvas.getAttribute("aria-label");
   panel
     .querySelectorAll("button, select, input")
     .forEach((el) => (el.disabled = true));
@@ -35,10 +45,10 @@
       '.png">' +
       view[1];
     button.onclick = () => {
+      requestedPart = null;
       preset = view;
-      canvas.style.backgroundImage = "url(recursos/" + view[0] + ".png)";
       if (applyView) applyView(view);
-      else label.textContent = view[1];
+      else preview(view[0], view[1]);
       document.getElementById("visor-3d").scrollIntoView();
       canvas.focus({ preventScroll: true });
     };
@@ -151,11 +161,12 @@
       inside = false,
       spinning = false,
       visible = true;
-    let pending = 0,
+    let contextLost = false,
+      pending = 0,
       previous = 0;
     function render(time) {
       pending = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || contextLost) return;
       if (spinning) angle += Math.min(50, time - previous) * 0.00042;
       previous = time;
       const r = 360 * Math.cos(elevation);
@@ -177,21 +188,46 @@
       });
       camera.updateProjectionMatrix();
       renderer.render(scene, camera);
+      if (!panel.classList.contains("ready") && !renderer.getContext().isContextLost()) {
+        panel.classList.add("ready");
+        status.hidden = true;
+      }
       if (spinning) request();
     }
     function request() {
       if (!pending) pending = requestAnimationFrame(render);
     }
     resize = () => {
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+      const ratio = Math.min(devicePixelRatio, 1.8);
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!width || !height || contextLost) return;
+      if (canvas.width !== Math.floor(width * ratio) ||
+          canvas.height !== Math.floor(height * ratio))
+        renderer.setDrawingBufferSize(width, height, ratio);
       request();
     };
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      contextLost = true;
+      spin(false);
+      panel.classList.remove("ready");
+      status.textContent = "Vista estática mientras se recupera el visor 3D";
+      status.hidden = false;
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      contextLost = false;
+      resize();
+    });
     function spin(value) {
       spinning = value;
+      if (value) clearAngleLabel();
       action("spin").setAttribute("aria-pressed", String(value));
       action("spin").textContent = value ? "Pausar giro" : "Giro automático";
       request();
+    }
+    function clearAngleLabel() {
+      if (!inside && select.value === "all" && Number(spread.value) === 0)
+        label.textContent = "Conjunto";
     }
     // Ejes del ensamblaje STEP, con Z vertical y la pantalla hacia -Y.
     const offsets = [
@@ -259,9 +295,11 @@
       elevation = view[3];
       spin(false);
       show("all", view[0] === "interior");
+      label.textContent = view[1];
     };
     function rotate(dx, dy) {
       spin(false);
+      clearAngleLabel();
       angle -= dx;
       elevation = Math.max(-1.569, Math.min(1.569, elevation + dy));
       request();
@@ -270,7 +308,7 @@
       scale = Math.min(5, Math.max(0.55, scale * factor));
       request();
     }
-    select.onchange = () => show(select.value);
+    select.onchange = () => isolate(select.value);
     action("reset").onclick = () => applyView(views[0]);
     action("open").onclick = () =>
       show("all", select.value === "all" && !inside);
@@ -387,8 +425,7 @@
     panel
       .querySelectorAll("button, select, input")
       .forEach((el) => (el.disabled = false));
-    status.hidden = true;
-    panel.classList.add("ready");
+    canvas.setAttribute("aria-label", canvasInstructions);
     resize();
     applyView(preset);
     if (requestedPart !== null) isolate(String(requestedPart));

@@ -734,6 +734,83 @@ body:has(#workshop[open]) {
   }
 }
 @media print {
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm;
+    @bottom-left {
+      content: "COZMITO   /   Documentación técnica";
+      font: 9pt "Segoe UI", sans-serif;
+      color: #44576b;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 9pt Consolas, monospace;
+      color: #44576b;
+    }
+  }
+  :root {
+    --text: #14283b;
+    --muted: #374d62;
+    --line: #b3c7d3;
+    --accent: #006660;
+    --panel: white;
+    --page: white;
+    color-scheme: light;
+    font-size: 10.5pt;
+  }
+  body { line-height: 1.42; }
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0 52mm 6mm 0;
+    border: 0;
+    border-bottom: 1pt solid #00837b;
+    border-radius: 0;
+    background: url(recursos/conjunto.png) right top / 50mm auto no-repeat;
+    print-color-adjust: exact;
+    margin: 0 0 6mm;
+  }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: 30pt; }
+  .hero .intro { margin: 2mm 0 4mm; max-width: none; }
+  .hero .status, .footer, #montaje-galeria, .photo-tools, #photo-status,
+  #galeria, #galeria + p, .gallery + p, #fusion-galeria + p,
+  #sonoteca, #sonoteca + p, #mapa-interactivo, #mapa-interactivo + p {
+    display: none;
+  }
+  main .chapter :is(p,li,td,th,small,strong,code,pre,span,output,summary,label,blockquote) {
+    color: #14283b !important;
+    text-shadow: none;
+  }
+  main .chapter :is(h2,h3,h4,a), main .chapter li::marker { color: #005953 !important; }
+  .chapter :is(h2 span, .releases, .revision, .revision-tag, code, pre, .cad, blockquote) {
+    background: white !important;
+    border-color: #a0b6c7;
+    color: #14283b;
+  }
+  .chapter p { orphans: 3; widows: 3; }
+  .chapter :is(td,th) { padding: 1.6mm 2mm; border-color: #aec2cb; }
+  .chapter .table-wrap { margin: 3mm 0; border-color: #aec2cb; }
+  .chapter .releases > div { padding: .55rem 0; }
+  .chapter .releases { break-inside: avoid; }
+  .chapter .assembly-list label { padding: .4rem .6rem; }
+  .chapter .task input { position: static; margin: 0 .5em 0 0; }
+  .chapter .task { padding-left: 0; }
+  .chapter .task:has(input:checked) { text-decoration: none; }
+  #fusion {
+    display:grid !important;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    break-inside:avoid;
+  }
+  #fusion button {
+    display:block;
+    font-size:9pt;
+    color:#14283b;
+    background:white;
+    border:1px solid var(--line);
+    padding:1mm;
+  }
+  #fusion img {width:100%; height:25mm;object-fit:contain;}
   #taller,
   .skip-print,
   .shortcuts,
@@ -752,10 +829,11 @@ body:has(#workshop[open]) {
     overflow: visible !important;
   }
   .chapter {
-    break-before: page;
+    break-before: auto;
     border: 0;
     padding: 0;
   }
+  .chapter:not(.skip-print) ~ .chapter:not(.skip-print) { break-before: page; }
   .stock td button,
   .part-link button {
     display: inline !important;

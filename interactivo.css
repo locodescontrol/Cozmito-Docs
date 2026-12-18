@@ -387,7 +387,7 @@
   margin-top: 0.14rem;
 }
 .tracks button[aria-pressed="true"]::after {
-  content: "♫";
+  content: "■";
 }
 .pinout {
   margin-top: 1rem;

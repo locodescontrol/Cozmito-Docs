@@ -140,7 +140,7 @@
       message.textContent =
         "Sincronización activa · " +
         new Date().toLocaleTimeString("es-CL") +
-        ". Mantén la página abierta.";
+        " · Mantén la página abierta.";
     } catch (error) {
       if (state !== current) return;
       unlink();

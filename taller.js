@@ -68,6 +68,7 @@
     pages.set(name, { tab, b });
   }
   function open(name) {
+    if (name !== "versiones") $("function-match").hidden = true;
     const { tab, b } = pages.get(name);
     for (const item of pages.values()) {
       item.tab.hidden = item.tab !== tab;
@@ -91,6 +92,8 @@
   });
   $("dismiss").onclick = () => modal.close();
   modal.onclose = () => {
+    if (modal.open) return;
+    $("function-match").hidden = true;
     active = null;
     document.dispatchEvent(new CustomEvent("cozmito-tool"));
   };
@@ -99,9 +102,9 @@
     location.hash = id;
     $(id).scrollIntoView();
   }
-  function cad(id) {
+  function cad(id, title) {
     modal.close();
-    window.showCAD(id);
+    window.showCAD(id, title);
   }
 
   // La ficha reutiliza el modelo, la cantidad y los GPIO de las tablas técnicas.
@@ -214,7 +217,7 @@
         ? "Vista de referencia de Cozmito"
         : items[i].name + " en el modelo 3D";
     $("part-cad").hidden = piece == null;
-    $("part-cad").onclick = () => cad(piece);
+    $("part-cad").onclick = () => cad(piece, items[i].name);
     $("part-guide").href = "#" + link;
     $("part-check").onclick = () => testPart(i);
     $("part-signals").replaceChildren();
@@ -295,7 +298,7 @@
     $("step-done").checked = check.checked;
     $("step-guide").href = "#" + topic;
     $("step-cad").hidden = piece === null;
-    $("step-cad").onclick = () => cad(piece);
+    $("step-cad").onclick = () => cad(piece, name);
     $("materials").replaceChildren();
     list.forEach((i) =>
       row(

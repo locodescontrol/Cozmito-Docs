@@ -1,4 +1,4 @@
-setupPinMap();
+const circuits = setupPinMap();
 
 const article = document.querySelector(".documentation");
 const revisions = [...article.querySelectorAll("details.revision")];
@@ -61,7 +61,7 @@ function updateVersions() {
 updateVersions();
 const headings = [
   ...article.querySelectorAll(
-    ".chapter > :is(h2, h3, h4), #mapa-interactivo, #pinout, .revision[id^='web-'], #historial-proyecto",
+    ".chapter > :is(h2, h3, h4), #mapa-interactivo, #diagrama, #pinout, .revision[id^='web-'], #historial-proyecto",
   ),
 ];
 const indexLinks = [...document.querySelectorAll(".index a")];
@@ -171,7 +171,7 @@ const searchIndex = headings
     const blocks = [];
     let next = heading.nextElementSibling;
     while (next && !next.matches("h3, h4, .revision-list")) {
-      if (next.matches(".shortcuts, template")) {
+      if (next.matches(".shortcuts, template, .wiring, .pinout")) {
         next = next.nextElementSibling;
         continue;
       }
@@ -210,70 +210,152 @@ for (const tab of document.querySelectorAll("#tool-body > [data-page]")) {
   });
 }
 
+const filters = document.getElementById("search-filters");
+const categories = ["Todo", "Guía", "Componentes", "GPIO", "Sonidos", "Código", "Taller"];
+let category = "Todo";
+let indexed = false;
+for (const name of categories) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.textContent = name;
+  chip.onclick = () => {
+    category = name;
+    showResults();
+    searchInput.focus();
+  };
+  filters.append(chip);
+}
+
+function buildSearch() {
+  for (const entry of searchIndex) entry.kind = entry.tool ? "Taller" : "Guía";
+  function add(kind, title, text, id, action, tool) {
+    text = text.replace(/\s+/g, " ").trim();
+    searchIndex.push({ kind, title, id, action, tool, name: normalize(title),
+      blocks: [{ text, normalized: normalize(text) }] });
+  }
+  connectionRows("21-componentes-principales").forEach(([name, model], i) => {
+    add("Componentes", name, model, "inventario", () => {
+      document.getElementById("component").selectedIndex = i;
+    }, "fichas");
+  });
+  for (const route of circuits) {
+    add("GPIO", "GPIO " + route.pin + " · " + route.signal,
+      route.name + " " + route.detail, "diagrama", route.select);
+  }
+  const faces = connectionRows("511-asociación-de-sonidos-y-expresiones");
+  connectionRows("523-biblioteca-de-sonidos").forEach(([, name, text], i) => {
+    add("Sonidos", name, "Sonido " + String(i + 1).padStart(2,"0") + " · " +
+      faces[i].at(-1) + " · " + text, "sonoteca", () => {
+        const track = document.querySelectorAll(".tracks button")[i];
+        track.focus({ preventScroll: true });
+        track.scrollIntoView({ block: "nearest" });
+        if (track.getAttribute("aria-pressed") !== "true") track.click();
+      });
+  });
+  const functions = new Map();
+  for (const opt of document.getElementById("firmware-version").options) {
+    for (const fn of Object.keys(window.versionesCozmito?.[opt.value] || {})) {
+      if (!functions.has(fn)) functions.set(fn, []);
+      functions.get(fn).push(opt);
+    }
+  }
+  for (const [fn, versions] of functions) {
+    const list = versions.map(v => v.text).join(" · ");
+    const files = [...new Set(versions.map(v => v.dataset.file))].join(" ");
+    add("Código", fn + "()", list + " · " + files, "firmware", () => {
+      const detail = document.getElementById("function-match");
+      detail.hidden = false;
+      const label = document.createElement("strong");
+      label.textContent = fn + "()";
+      detail.replaceChildren(label, document.createTextNode(" · Función presente en"));
+      for (const version of versions) {
+        const line = document.createElement("div");
+        line.textContent = version.text + " · " + version.dataset.file;
+        detail.append(line);
+      }
+    }, "versiones");
+  }
+  for (const entry of searchIndex) {
+    entry.key = searchKey(entry.name);
+    entry.body = entry.blocks.map(b => searchKey(b.normalized)).join(" ");
+  }
+  indexed = true;
+}
+
+function searchKey(value) {
+  return value.replace(/\bgpio[\s_-]*(\d+)/g, "gpio $1").replace(/\(\)$/, "");
+}
+
 function showResults() {
-  const query = normalize(searchInput.value.trim());
+  if (!indexed) buildSearch();
+  const query = searchKey(normalize(searchInput.value.trim()));
+  const words = query.split(/\s+/).filter(Boolean);
+  const gpio = query.match(/\bgpio (\d+)\b/)?.[1];
+  for (const chip of filters.children)
+    chip.setAttribute("aria-pressed", String(chip.textContent === category));
   results.replaceChildren();
-  if (!query) {
-    searchStatus.textContent =
-      "Escribe un término para encontrar la sección correspondiente.";
+  if (!words.length && category === "Todo") {
+    searchStatus.textContent = "Elige una categoría o escribe para buscar en toda la web.";
     return;
   }
-
-  const words = query.split(/\s+/);
-  const matches = searchIndex
-    .flatMap((entry) => {
-      const content = [
-        entry.name,
-        ...entry.blocks.map((block) => block.normalized),
-      ].join(" ");
-      if (!words.every((word) => content.includes(word))) return [];
-
-      const block =
-        entry.blocks.find((item) => item.normalized.includes(query)) ??
-        entry.blocks.find((item) =>
-          words.some((word) => item.normalized.includes(word)),
-        );
-      const matchPosition = block
-        ? Math.max(0, block.normalized.indexOf(words[0]))
-        : 0;
-      const start = Math.max(0, matchPosition - 35);
-      const excerpt = block?.text.slice(start, start + 130) ?? "";
-      const snippet = `${start ? "…" : ""}${excerpt}${block && start + 130 < block.text.length ? "…" : ""}`;
-      const rank =
-        (entry.name === query ? 5 : entry.name.includes(query) ? 2 : 0) +
-        (block?.normalized.includes(query) ? 1 : 0);
-      return [{ ...entry, snippet, rank }];
-    })
-    .sort((first, second) => second.rank - first.rank);
-
-  searchStatus.textContent =
-    matches.length === 0
-      ? "No se encontraron coincidencias."
-      : matches.length === 1
-        ? "1 resultado."
-        : `${matches.length} resultados.`;
-
-  for (const match of matches) {
+  const matches = [];
+  for (const entry of searchIndex) {
+    if (category !== "Todo" && category !== entry.kind) continue;
+    const content = entry.key + " " + entry.body + " " + normalize(entry.kind);
+    if (gpio && !new RegExp("\\bgpio " + gpio + "\\b").test(content)) continue;
+    if (!words.every(w => content.includes(w))) continue;
+    const rank = !query ? 0 :
+      (entry.key === query ? 100 : entry.key.startsWith(query) ? 55 :
+        entry.key.includes(query) ? 35 : 0) +
+      (entry.body.includes(query) ? 8 : 0) +
+      (entry.kind === "Guía" ? 0 : 4) +
+      (entry.kind === "GPIO" && gpio ? 25 : 0);
+    matches.push({entry,rank});
+  }
+  matches.sort((a,b) => b.rank - a.rank);
+  searchStatus.textContent = matches.length === 0 ? "Sin coincidencias. Prueba otra palabra o categoría." :
+    matches.length + (matches.length === 1 ? " resultado" : " resultados") + " · ↑ ↓ para elegir · Intro para abrir";
+  const fragment = document.createDocumentFragment();
+  for (const {entry} of matches) {
+    const block = entry.blocks.find(b => query && b.normalized.includes(query)) ||
+      entry.blocks.find(b => words.some(w => b.normalized.includes(w))) || entry.blocks[0];
+    const start = Math.max(0, (block?.normalized.indexOf(query) || 0) - 35);
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = `#${match.id}`;
-    link.textContent = match.title;
-    if (match.tool) {
-      link.dataset.open = match.tool;
-      link.setAttribute("aria-haspopup", "dialog");
+    link.href = "#" + entry.id;
+    const badge = document.createElement("small");
+    badge.textContent = entry.kind === "Sonidos" ? "▶ Sonido" : entry.kind;
+    link.append(badge, entry.title);
+    if (entry.tool) {
+      link.dataset.open = entry.tool;
+      link.setAttribute("aria-haspopup","dialog");
     }
-    if (match.snippet || match.tool) {
+    if (entry.action) link.activateResult = entry.action;
+    if (block?.text) {
       const snippet = document.createElement("span");
-      snippet.textContent = match.tool ? "Mi taller" : match.snippet;
+      snippet.textContent = (start ? "…" : "") + block.text.slice(start,start+125) +
+        (block.text.length > start+125 ? "…" : "");
       link.append(snippet);
     }
     item.append(link);
-    results.append(item);
+    fragment.append(item);
   }
+  results.append(fragment);
+  results.scrollTop = 0;
 }
+
+results.addEventListener("keydown", event => {
+  if (!["ArrowUp","ArrowDown"].includes(event.key)) return;
+  const item = event.target.closest("li");
+  if (!item) return;
+  event.preventDefault();
+  const next = event.key === "ArrowDown" ? item.nextElementSibling : item.previousElementSibling;
+  (next?.querySelector("a") || searchInput).focus();
+});
 
 function openSearch() {
   if (dialog.open) return;
+  category = "Todo";
   dialog.showModal();
   searchInput.select();
   showResults();
@@ -307,8 +389,13 @@ if (typeof dialog.showModal === "function") {
     // resultado, despejar solo las vistas que ocultarían el destino.
     document.querySelector("#foto[open]")?.close();
     document.querySelector('.cad.expanded [data-action="expand"]')?.click();
+    if (link.dataset.open === "versiones")
+      document.getElementById("function-match").hidden = true;
     // El controlador de data-open en taller.js recibe este mismo clic.
-    if (link.dataset.open) return;
+    if (link.dataset.open) {
+      link.activateResult?.();
+      return;
+    }
     document.querySelector("#workshop[open]")?.close();
     const id = decodeURIComponent(link.hash.slice(1));
     const heading = document.getElementById(id);
@@ -318,6 +405,7 @@ if (typeof dialog.showModal === "function") {
     target.focus({ preventScroll: true });
     window.location.hash = id;
     heading.scrollIntoView();
+    link.activateResult?.();
     selectHeading(heading.closest("#historial-proyecto")?.id ?? id);
   });
   document.addEventListener("keydown", (event) => {
@@ -327,6 +415,49 @@ if (typeof dialog.showModal === "function") {
     }
   });
 }
+
+function setupFocusMode() {
+  const toggle = document.getElementById("focus-mode");
+  toggle.hidden = false;
+  function change(on, keepPosition = true) {
+    const top = document.querySelector(".topbar").getBoundingClientRect().bottom;
+    const anchor = keepPosition && [...article.querySelectorAll(
+      "h2,h3,h4,p,tr,li,summary,.cad,.wiring,pre"
+    )].find(el => el.getBoundingClientRect().bottom > top);
+    const before = anchor && anchor.getBoundingClientRect().top;
+    document.body.classList.toggle("reading-mode", on);
+    mobileIndex.open = false;
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.title = on ? "Salir del modo concentración (Esc)" : "Modo concentración (Alt + L)";
+    toggle.setAttribute("aria-label", on ? "Salir del modo concentración" : "Modo concentración");
+    if (anchor && before < window.innerHeight) {
+      window.scrollBy({top: anchor.getBoundingClientRect().top - before, behavior:"instant"});
+    }
+    try { localStorage.setItem("cozmito.concentracion", on ? "1" : "0"); } catch {}
+    scheduleIndexUpdate();
+  }
+  toggle.onclick = () => change(!document.body.classList.contains("reading-mode"));
+  document.addEventListener("keydown", e => {
+    if (e.repeat || e.defaultPrevented || document.querySelector("dialog[open],.cad.expanded")) return;
+    if (e.altKey && !e.ctrlKey && e.key.toLowerCase() === "l") {
+      e.preventDefault();
+      toggle.click();
+    } else if (e.key === "Escape" && document.body.classList.contains("reading-mode")) {
+      change(false);
+    }
+  }, true);
+  try {
+    if (localStorage.getItem("cozmito.concentracion") === "1" && location.hash !== "#taller")
+      change(true, false);
+  } catch {}
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#taller" && document.body.classList.contains("reading-mode")) {
+      change(false, false);
+      document.getElementById("taller").scrollIntoView();
+    }
+  });
+}
+setupFocusMode();
 
 function connectionRows(topic) {
   const table = document.querySelector(
@@ -375,7 +506,10 @@ function setupPinMap() {
   buttons.forEach((button, i) =>
     picker.add(new Option(button.getAttribute("aria-label"), i)),
   );
-  picker.onchange = () => showComponent(buttons[picker.selectedIndex]);
+  const wirePicker = map.querySelector("#wire-part");
+  for (const option of picker.options) wirePicker.add(option.cloneNode(true));
+  for (const el of [picker, wirePicker])
+    el.onchange = () => showComponent(buttons[el.selectedIndex]);
   const gpioButtons = new Map();
   function pinsFor(button) {
     const { topic, motor } = button.dataset;
@@ -420,15 +554,20 @@ function setupPinMap() {
         showComponent(
           pin === "1" && buttons[picker.selectedIndex]?.dataset.motor
             ? buttons[picker.selectedIndex]
-            : component,
+            : component, pin,
         );
       column.append(key);
       gpioButtons.set(pin, key);
     }
   }
-  function showComponent(button) {
+  const lines = map.querySelector("#wire-lines");
+  const info = map.querySelector("#wire-info");
+  const routes = [];
+  const colors = ["#38cfbf", "#88aafc", "#efa94e", "#ca91ef"];
+  function showComponent(button, selectedPin) {
     const active = pinsFor(button);
     picker.selectedIndex = buttons.indexOf(button);
+    wirePicker.selectedIndex = picker.selectedIndex;
     for (const [pin, key] of gpioButtons)
       key.setAttribute("aria-pressed", String(active.includes(pin)));
     const { topic, motor } = button.dataset;
@@ -457,6 +596,11 @@ function setupPinMap() {
     title.textContent =
       button.getAttribute("aria-label") ?? button.textContent.trim();
     grid.replaceChildren();
+    lines.replaceChildren();
+    map.querySelector("#wire-table").href = "#" + topic;
+    const destination = motor ? pins[0][1].split(" · ")[0] : title.textContent;
+    map.querySelector("#wire-label").textContent = destination;
+    let chosen;
     for (const [signal, connection] of pins) {
       const pin = connection.match(/GPIO\s+(\d+)/)?.[1];
       if (!pin) continue;
@@ -465,6 +609,28 @@ function setupPinMap() {
       number.textContent = "GPIO " + pin;
       item.append(number, signal);
       grid.append(item);
+      const wire = document.createElement("button");
+      wire.type = "button";
+      wire.className = "wire";
+      wire.style.setProperty("--wire", colors[lines.childElementCount % colors.length]);
+      wire.innerHTML = '<b></b><svg aria-hidden="true" viewBox="0 0 160 28" preserveAspectRatio="none"><path d="M0 19H55C77 19 77 9 99 9H160"/></svg><b></b>';
+      wire.firstElementChild.textContent = number.textContent;
+      wire.lastElementChild.textContent = signal;
+      wire.setAttribute("aria-label", number.textContent + " · " + signal);
+      wire.onclick = () => {
+        for (const key of lines.children)
+          key.setAttribute("aria-pressed", String(key === wire));
+        for (const [id, key] of gpioButtons)
+          key.classList.toggle("wire-selected", id === pin);
+        const detail = motor
+          ? rows.find((row) => row[2] === connection)?.[3]
+          : rows.find((row) => row[0] === signal)?.[2];
+        info.textContent = number.textContent + " ↔ " + signal + " · " +
+          (pin === "1" ? "STBY común a ambos drivers" :
+            [motor ? pins[0][1] : destination, detail].filter(Boolean).join(" · "));
+      };
+      lines.append(wire);
+      if (pin === selectedPin) chosen = wire;
     }
     values.replaceChildren(
       ...pins.map(([pin, connection]) => {
@@ -478,14 +644,28 @@ function setupPinMap() {
       }),
     );
     link.href = `#${topic}`;
+    (chosen || lines.firstElementChild)?.click();
   }
 
   map.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-topic]");
     if (button) showComponent(button);
   });
+  for (const button of buttons) {
+    const { motor, topic } = button.dataset;
+    for (const row of connectionRows(topic)) {
+      const pin = row[motor ? 2 : 1].match(/GPIO\s+(\d+)/)?.[1];
+      if (!pin || !pinsFor(button).includes(pin)) continue;
+      routes.push({
+        pin, signal: row[motor ? 1 : 0], name: button.getAttribute("aria-label"),
+        detail: row[motor ? 3 : 2] || "",
+        select: () => showComponent(button, pin),
+      });
+    }
+  }
   showComponent(buttons[0]);
   map.hidden = false;
+  return routes;
 }
 
 function setupAssemblyChecklist() {

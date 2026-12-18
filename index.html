@@ -2,6 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="recursos/cozmito.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
@@ -15,20 +16,20 @@
         }
       } catch {}
     </script>
-    <title>Cozmito · Documentación web V1.8.1</title>
+    <title>Cozmito · Documentación web V1.9</title>
     <link rel="stylesheet" href="estilos.css?v=1.8.1" />
-    <link rel="stylesheet" href="interactivo.css?v=1.8.1" />
-    <link rel="stylesheet" href="pagina.css?v=1.8.1" />
-    <link rel="stylesheet" href="taller.css?v=1.8.1" />
+    <link rel="stylesheet" href="interactivo.css?v=1.8.2" />
+    <link rel="stylesheet" href="pagina.css?v=1.9" />
+    <link rel="stylesheet" href="taller.css?v=1.8.2" />
     <script src="pagina.js?v=1.8.1" defer></script>
-    <script src="documentacion.js?v=1.8.1" defer></script>
-    <script src="visor.js?v=1.8.1" defer></script>
+    <script src="documentacion.js?v=1.9" defer></script>
+    <script src="visor.js?v=1.8.2" defer></script>
     <script src="recursos/perfiles.js" defer></script>
-    <script src="herramientas.js?v=1.8.1" defer></script>
-    <script src="taller.js?v=1.8.1" defer></script>
+    <script src="herramientas.js?v=1.8.2" defer></script>
+    <script src="taller.js?v=1.9" defer></script>
     <script src="recursos/versiones.js?v=1.8.1" defer></script>
     <script src="laboratorio.js?v=1.8.1" defer></script>
-    <script src="enlace.js?v=1.8.1" defer></script>
+    <script src="enlace.js?v=1.8.2" defer></script>
   </head>
   <body id="inicio">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -42,10 +43,14 @@
         <button class="search-open" type="button" hidden aria-haspopup="dialog">
           <span class="magnifier" aria-hidden="true"></span
           ><span
-            >Buscar<span class="search-extra"> en la documentación</span></span
+            >Buscar<span class="search-extra"> en Cozmito</span></span
           ><kbd>Ctrl K</kbd>
         </button>
         <button id="work-open" type="button" data-open="montaje" aria-label="Abrir mi taller" title="Mi taller"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16q2 0 2 2v10H2V9q0-2 2-2zm4 0V4h8v3M2 12h20m-14-2v4m8-4v4"/></svg><span>Taller</span></button>
+        <button type="button" id="focus-mode" aria-label="Modo concentración" title="Modo concentración (Alt + L)" aria-pressed="false" aria-keyshortcuts="Alt+L" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M8 10h8m-8 4h6"/></svg>
+          <span>Salir</span>
+        </button>
         <button type="button" id="tema" aria-label="Cambiar al tema claro" hidden>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -54,9 +59,9 @@
         </button>
         <a
           class="header-version" data-version="Web"
-          href="#web-v1-8-1"
-          aria-label="Web V1.8.1, nota de actualización"
-          >V1.8.1</a
+          href="#web-v1-9"
+          aria-label="Web V1.9, nota de actualización"
+          >V1.9</a
         >
       </div>
     </header>
@@ -137,6 +142,7 @@
                 <li class="nav-subsection">
                   <a href="#mapa-interactivo">Mapa interactivo</a>
                 </li>
+                <li class="nav-subsection"><a href="#diagrama">Diagrama de conexiones</a></li>
                 <li class="nav-subsection"><a href="#pinout">Pinout ESP32-S3</a></li>
                 <li class="nav-subsection">
                   <a href="#41-motores-y-tb6612fng">Motores y TB6612FNG</a>
@@ -372,6 +378,8 @@
                 ><span aria-hidden="true">09</span>Historial de revisiones</a
               >
               <ul>
+                <li class="nav-subsection"><a href="#web-v1-9">Web V1.9</a></li>
+                <li class="nav-subsection"><a href="#web-v1-8-2">Web V1.8.2</a></li>
                 <li class="nav-subsection"><a href="#web-v1-8-1">Web V1.8.1</a></li>
                 <li class="nav-subsection"><a href="#web-v1-8">Web V1.8</a></li>
                 <li class="nav-subsection"><a href="#web-v1-7">Web V1.7</a></li>
@@ -460,6 +468,7 @@
                   <li class="nav-subsection">
                     <a href="#mapa-interactivo">Mapa interactivo</a>
                   </li>
+                  <li class="nav-subsection"><a href="#diagrama">Diagrama de conexiones</a></li>
                   <li class="nav-subsection"><a href="#pinout">Pinout ESP32-S3</a></li>
                   <li class="nav-subsection">
                     <a href="#41-motores-y-tb6612fng">Motores y TB6612FNG</a>
@@ -697,6 +706,8 @@
                   ><span aria-hidden="true">09</span>Historial de revisiones</a
                 >
                 <ul>
+                  <li class="nav-subsection"><a href="#web-v1-9">Web V1.9</a></li>
+                  <li class="nav-subsection"><a href="#web-v1-8-2">Web V1.8.2</a></li>
                   <li class="nav-subsection"><a href="#web-v1-8-1">Web V1.8.1</a></li>
                   <li class="nav-subsection"><a href="#web-v1-8">Web V1.8</a></li>
                 <li class="nav-subsection"><a href="#web-v1-7">Web V1.7</a></li>
@@ -722,7 +733,7 @@
             <dl class="hero-meta">
               <div>
                 <dt>Web</dt>
-                <dd><a data-version="Web" href="#web-v1-8-1">V1.8.1</a></dd>
+                <dd><a data-version="Web" href="#web-v1-9">V1.9</a></dd>
               </div>
               <div>
                 <dt>Proyecto</dt>
@@ -1603,6 +1614,18 @@
                     >Ver conexiones y notas completas</a
                   >
                 </div>
+              </div>
+              <h4 id="diagrama">Diagrama de conexiones</h4>
+              <div class="wiring tool">
+                <div class="wire-bar">
+                  <label for="wire-part">Componente</label>
+                  <select id="wire-part"></select>
+                </div>
+                <div class="wire-head"><strong>ESP32-S3</strong><strong id="wire-label"></strong></div>
+                <div id="wire-lines" role="group" aria-label="Señales GPIO"></div>
+                <div id="wire-info" role="status"></div>
+                <div class="wire-links"><a href="#pinout">Ver en la placa ↓</a><a id="wire-table">Tabla de conexiones ↗</a></div>
+                <small>Solo señales GPIO. Consulta la tabla para alimentación, tierra y otras conexiones. Los colores identifican señales en este diagrama.</small>
               </div>
               <h4 id="pinout">Pinout de la ESP32-S3</h4>
             </div>
@@ -2738,7 +2761,7 @@
               <span>05</span>Comportamiento del robot
             </h2>
             <h3 id="sonoteca">Sonidos y expresiones</h3>
-            <p>Prueba los 24 efectos y observa la mirada de Cozmito. Cada muestra se generó con el sintetizador de <a href="#firmware">COZMITO_MAIN.ino</a>. En el robot, el tono y la duración pueden variar ligeramente.</p>
+            <p>Prueba los 24 efectos y observa la mirada de Cozmito. Pulsa de nuevo el sonido para detenerlo. Cada muestra se generó con el sintetizador de <a href="#firmware">COZMITO_MAIN.ino</a>. En el robot, el tono y la duración pueden variar ligeramente.</p>
             <div class="tool sound">
               <div class="player">
                 <div class="visor"><div class="robot-eyes"><i></i><i></i></div></div>
@@ -4051,10 +4074,10 @@
             <h4 id="fusion-galeria">Diseños de Fusion 360</h4>
             <p>Amplía las vistas guardadas en los archivos de Fusion para comparar los dos diseños de la carrocería y ver las piezas.</p>
             <div class="album tool" id="fusion">
-              <button type="button"><img src="recursos/fusion/prototipo.png" alt="Primer diseño del robot, con las ruedas descubiertas" loading="lazy">Primer diseño</button>
-              <button type="button"><img src="recursos/fusion/cozmito.png" alt="Carrocería con guardabarros y detalles morados" loading="lazy">Con guardabarros</button>
-              <button type="button"><img src="recursos/fusion/motor.png" alt="Motorreductor GA12-N20" loading="lazy">Motor N20</button>
-              <button type="button"><img src="recursos/fusion/pantalla.png" alt="Módulo de pantalla ST7789V2" loading="lazy">Pantalla TFT</button>
+              <button type="button"><img src="recursos/fusion/prototipo.png" alt="Primer diseño del robot, con las ruedas descubiertas">Primer diseño</button>
+              <button type="button"><img src="recursos/fusion/cozmito.png" alt="Carrocería con guardabarros y detalles morados">Con guardabarros</button>
+              <button type="button"><img src="recursos/fusion/motor.png" alt="Motorreductor GA12-N20">Motor N20</button>
+              <button type="button"><img src="recursos/fusion/pantalla.png" alt="Módulo de pantalla ST7789V2">Pantalla TFT</button>
             </div>
             <h4 id="montaje-galeria">Fotos del montaje</h4>
             <div class="photo-tools tool">
@@ -4256,7 +4279,7 @@
             <h3 id="firmware">Firmware</h3>
             <div class="tool actions shortcuts"><button data-open="versiones">Comparar versiones</button></div>
             <div class="tool releases">
-              <p>La web <a data-version="Web" href="#web-v1-8-1">V1.8.1</a> documenta el proyecto Cozmito <a data-version="Proyecto" href="#revision-v1-4">V1.4</a>. Cada programa tiene su propia numeración.</p>
+              <p>La web <a data-version="Web" href="#web-v1-9">V1.9</a> documenta el proyecto Cozmito <a data-version="Proyecto" href="#revision-v1-4">V1.4</a>. Cada programa tiene su propia numeración.</p>
               <div><strong>Principal · V0.6</strong><a href="#512-control-táctil-con-ttp223">Gestos y reacciones</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_MAIN.ino">Ver .ino en GitHub ↗</a></div>
               <div><strong>Audio · V5.4</strong><a href="#52-audio">Biblioteca de audio</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_MAX98357A.ino">Ver .ino en GitHub ↗</a></div>
               <div><strong>Prueba de motores</strong><a href="#53-control-inalámbrico">Control inalámbrico</a><a href="https://github.com/locodescontrol/Cozmito/blob/9324c7290da0bbbcfe32a87bfefa64697f1a8659/COZMITO_TB6612FNG.ino">Ver .ino en GitHub ↗</a></div>
@@ -4417,6 +4440,35 @@
             </h2>
 
             <div class="revision-list">
+              <details class="revision" id="web-v1-9">
+                <summary>
+                  <span class="revision-number">V1.9</span>
+                  <span class="revision-tag revision-tag-web">Web</span>
+                  <span class="revision-title">Búsqueda universal, conexiones y lectura</span>
+                </summary>
+                <div class="revision-body">
+                  <ul>
+                    <li>Usa Ctrl + K para buscar en la guía, las fichas, los GPIO, los sonidos, las funciones del firmware y el taller.</li>
+                    <li>Selecciona una señal en el <a href="#diagrama">diagrama de conexiones</a> para identificar su GPIO en la placa.</li>
+                    <li>Activa el modo concentración con Alt + L o el botón de la barra superior. Pulsa Esc para salir.</li>
+                    <li>La pestaña del navegador muestra el icono de Cozmito.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="revision" id="web-v1-8-2">
+                <summary>
+                  <span class="revision-number">V1.8.2</span>
+                  <span class="revision-tag revision-tag-web">Web</span>
+                  <span class="revision-title">Sonidos con expresiones y vistas del modelo</span>
+                </summary>
+                <div class="revision-body">
+                  <ul>
+                    <li>Al elegir un <a href="#sonoteca">sonido</a>, Cozmito cambia de expresión en la portada y en el modelo 3D. Pulsa el mismo botón para detenerlo.</li>
+                    <li>El <a href="#visor-3d">visor</a> identifica el ángulo elegido en la galería y orienta la cámara al seleccionar una pieza.</li>
+                    <li>Si el navegador no admite WebGL, el taller muestra una imagen de la pieza elegida.</li>
+                  </ul>
+                </div>
+              </details>
               <details class="revision" id="web-v1-8-1">
                 <summary>
                   <span class="revision-number">V1.8.1</span>
@@ -4694,7 +4746,7 @@
           </section>
         </article>
         <footer class="footer">
-          <span>Cozmito · Web <a data-version="Web" href="#web-v1-8-1">V1.8.1</a> · Proyecto <a data-version="Proyecto" href="#revision-v1-4">V1.4</a></span
+          <span>Cozmito · Web <a data-version="Web" href="#web-v1-9">V1.9</a> · Proyecto <a data-version="Proyecto" href="#revision-v1-4">V1.4</a></span
           ><a href="#inicio">Volver al inicio</a>
         </footer>
       </main>
@@ -4716,7 +4768,7 @@
 
     <dialog class="search-dialog" aria-labelledby="search-title">
       <div class="search-heading">
-        <h2 id="search-title">Buscar en la documentación</h2>
+        <h2 id="search-title">Buscar en Cozmito</h2>
         <button class="search-close" type="button" aria-label="Cerrar búsqueda">
           ×
         </button>
@@ -4725,10 +4777,11 @@
       <input
         id="search-input"
         type="search"
-        placeholder="Ej. ST7789V2, fusibles o GPIO 38"
+        placeholder="GPIO 38, saludo, ST7789V2, drawMood…"
         autocomplete="off"
         autofocus
       />
+      <div id="search-filters" role="group" aria-label="Filtrar resultados"></div>
       <p class="search-status" role="status"></p>
       <ul class="search-results"></ul>
     </dialog>
@@ -4790,6 +4843,7 @@
             <div id="signal-list" class="entries"></div>
           </section>
           <section data-page="versiones" data-title="Comparar firmware">
+            <div id="function-match" class="advice" hidden></div>
             <div class="pair"><label>Versión inicial<select id="from-version"></select></label><label>Versión final<select id="to-version"></select></label></div>
             <div id="versions" class="entries"></div>
             <a id="compare-url" target="_blank" rel="noopener">Ver diferencias en GitHub ↗</a>

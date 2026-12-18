@@ -520,13 +520,14 @@
       timer = setTimeout(rotate, 4000 + 3000 * Math.random());
     }
     rotate();
-    document.addEventListener("cozmito-mood", ({ detail }) => {
+    function react(mood) {
       clearTimeout(timer);
-      id = detail;
+      id = mood;
       set(id);
       screen?.(id);
       timer = setTimeout(rotate, 4800);
-    });
+    }
+    document.addEventListener("cozmito-mood", ({ detail }) => react(detail));
     reduce.addEventListener("change", rotate);
     document.addEventListener("visibilitychange", rotate);
     const preview = face($(".player .visor"));
@@ -558,6 +559,7 @@
         button.innerHTML = "<span>" + id + "</span> ";
         button.append(name);
         button.onclick = () => {
+          if (playing && selected === button) return stop.click();
           finish();
           const audio = new Audio("recursos/sonidos/" + id + ".wav");
           playing = audio;
@@ -566,7 +568,8 @@
           stop.disabled = false;
           button.setAttribute("aria-pressed", "true");
           preview(moods[idx]);
-          status.textContent = faces[idx].at(-1);
+          react(moods[idx]);
+          status.textContent = name + " · " + faces[idx].at(-1);
           audio.onended = () => {
             if (playing === audio) finish();
           };
